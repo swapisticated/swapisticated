@@ -118,21 +118,64 @@ const collision = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H
 writeFileSync("assets/collision.svg", collision);
 
 // ---------- fetch.svg: my actual desktop. wallpaper, ii bar, kitty + fastfetch ----------
-// fastfetch logo = a hand-drawn crt + keyboard; the matrix lines type themselves on the screen
-const ART = [
-  "╭" + "─".repeat(30) + "╮",
-  "│ ╭" + "─".repeat(26) + "╮ │",
-  ...Array(7).fill("│ │" + " ".repeat(26) + "│ │"),
-  "│ ╰" + "─".repeat(26) + "╯ │",
-  "│ " + "=".repeat(10) + " ".repeat(13) + "o" + " " + "o" + " ".repeat(3) + "│",
-  "╰" + "─".repeat(30) + "╯",
-  " ".repeat(12) + "│" + " ".repeat(6) + "│",
-  " ".repeat(6) + "╭" + "─".repeat(5) + "┴" + "─".repeat(6) + "┴" + "─".repeat(5) + "╮",
-  " ".repeat(6) + "│" + "[]".repeat(9) + "│",
-  " ".repeat(6) + "╰" + "─".repeat(18) + "╯",
-];
-const SCREEN = [[3, "wake up, neo..."], [4, "the matrix has you..."], [5, "follow the white rabbit."], [7, "knock, knock, neo."]];
-const ALH = 20, ART_W = 32;
+// fastfetch logo = a studio-lit retro pc on a crimson pedestal, screen glowing SWAP in pixel type
+const ART_W = 340, ART_H = 330;
+const GLYPH = {
+  S: ["01111", "10000", "10000", "01110", "00001", "00001", "11110"],
+  W: ["10001", "10001", "10001", "10101", "10101", "10101", "01010"],
+  A: ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
+  P: ["11110", "10001", "10001", "11110", "10000", "10000", "10000"],
+};
+function retroPc() {
+  const px = 5, word = "SWAP", gw = 5 * px, gap = 6, tw = word.length * gw + (word.length - 1) * gap;
+  const sx = 160 - tw / 2 - 6, sy = 78;
+  let pix = "";
+  [...word].forEach((ch, k) => GLYPH[ch].forEach((row, y) => [...row].forEach((on, x) => {
+    if (on === "1") pix += `<rect x="${sx + k * (gw + gap) + x * px}" y="${sy + y * px}" width="${px - .6}" height="${px - .6}"/>`;
+  })));
+  seed = 99;
+  let term = "";
+  for (let i = 0; i < 22; i++) term += `<rect x="${86 + (rnd() < .3 ? 14 : 0)}" y="${58 + i * 6}" width="${f(20 + rnd() * 110)}" height="2" rx="1"/>`;
+  let keys = "";
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 15; c++) keys += `<rect x="${22 + c * 11.5 + r * 2}" y="${268 + r * 5}" width="9" height="3.6" rx="1"/>`;
+  let vent = "";
+  for (let i = 0; i < 9; i++) vent += `<rect x="${58 + i * 6}" y="222" width="2.5" height="40" rx="1"/>`;
+  let grill = "";
+  for (let i = 0; i < 8; i++) grill += `<rect x="${84 + i * 5}" y="180" width="2" height="14" rx="1"/>`;
+  return `<defs>
+<linearGradient id="beige" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1e9de"/><stop offset=".55" stop-color="#d6cbbb"/><stop offset="1" stop-color="#a99d8b"/></linearGradient>
+<linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a99d8b"/><stop offset="1" stop-color="#7d7264"/></linearGradient>
+<linearGradient id="ped" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3203b"/><stop offset="1" stop-color="#4a0812"/></linearGradient>
+<radialGradient id="scr" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#2a1416"/><stop offset="1" stop-color="#0c0707"/></radialGradient>
+<radialGradient id="spot" cx=".45" cy=".35" r=".6"><stop offset="0" stop-color="#fddbd4" stop-opacity=".10"/><stop offset="1" stop-color="#fddbd4" stop-opacity="0"/></radialGradient>
+<filter id="bloom" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<clipPath id="scrclip"><rect x="80" y="54" width="160" height="108" rx="14"/></clipPath>
+<pattern id="lines" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" fill-opacity=".35"/></pattern>
+</defs>
+<ellipse cx="160" cy="170" rx="190" ry="170" fill="url(#spot)"/>
+<rect x="0" y="282" width="320" height="48" fill="url(#ped)"/><rect x="0" y="276" width="320" height="7" fill="#d1314f"/>
+<rect x="40" y="208" width="232" height="70" rx="4" fill="url(#beige)"/><rect x="272" y="212" width="14" height="66" fill="url(#side)"/>
+<g fill="#8a7f70">${vent}</g>
+<rect x="160" y="222" width="96" height="14" rx="2" fill="#2a2524"/><rect x="160" y="244" width="96" height="14" rx="2" fill="#2a2524"/>
+<rect x="170" y="228" width="40" height="2" fill="#4a4645"/><circle cx="248" cy="266" r="2.2" fill="#9ae66e" class="led2"/>
+<rect x="56" y="30" width="210" height="176" rx="12" fill="url(#beige)"/><path d="M266 40 L288 48 L288 196 L266 204 Z" fill="url(#side)"/>
+<rect x="70" y="44" width="180" height="128" rx="10" fill="#1b1716"/>
+<rect x="80" y="54" width="160" height="108" rx="14" fill="url(#scr)"/>
+<g clip-path="url(#scrclip)">
+<g fill="#5c3a3a" fill-opacity=".45" class="term">${term}${term.replace(/y="(\d+)"/g, (m, y) => `y="${+y + 132}"`)}</g>
+<g fill="#ff3b5c" filter="url(#bloom)" class="glyph">${pix}<rect x="${sx + tw + 8}" y="${sy + 5}" width="${px * 2}" height="${px * 6}" class="blk"/></g>
+<text x="92" y="146" class="scrtxt" xml:space="preserve" clip-path="url(#wk)">wake up, neo...</text>
+<rect x="80" y="54" width="160" height="108" fill="url(#lines)"/>
+<rect x="80" y="54" width="160" height="24" fill="#ff3b5c" fill-opacity=".05" class="roll"/>
+</g>
+<clipPath id="wk"><rect x="${92 - 110}" y="136" width="110" height="14" class="typer" style="--w:110px;animation-timing-function:steps(15);animation-duration:1.1s;animation-delay:2.4s"/></clipPath>
+<path d="M84 60 Q120 54 160 56" stroke="#fff" stroke-opacity=".12" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g fill="#8a7f70">${grill}</g>
+<rect x="150" y="183" width="22" height="6" rx="2" fill="#bfb3a2"/><circle cx="190" cy="186" r="3" fill="#bfb3a2"/><circle cx="202" cy="186" r="3" fill="#bfb3a2"/>
+<rect x="226" y="180" width="14" height="12" rx="3" fill="#bfb3a2" stroke="#8a7f70"/><circle cx="246" cy="186" r="2.2" fill="#ff3b5c" class="led"/>
+<path d="M14 266 L208 266 L214 286 L8 286 Z" fill="url(#beige)"/><g fill="#a99d8b">${keys}</g>
+<rect x="228" y="266" width="32" height="20" rx="10" fill="url(#beige)"/><rect x="236" y="266" width="16" height="7" rx="3.5" fill="#d1314f"/>`;
+}
 
 const INFO = [
   ["", "swap@arch"],
@@ -152,7 +195,7 @@ const INFO = [
 const FW = 1200, FH = 600, WX = 24, WY = 60, WW = 1152, WH = 520, BODY = WY + 30;
 const FS = 17, CW = FS * 0.6; // terminal font size, approx mono char width
 const wall = readFileSync("assets/wall.jpg").toString("base64");
-const AX = WX + 40, AY = BODY + 82, IX = AX + ART_W * CW + 60;
+const AX = WX + 40, AY = BODY + 60, IX = AX + ART_W + 50;
 
 // typing: text clipped by a rect that steps open one char at a time
 let clipId = 0, clips = "";
@@ -162,11 +205,7 @@ function typed(x, y, str, delay, cls = "") {
   return `<text x="${x}" y="${y}" clip-path="url(#${id})" class="${cls}" xml:space="preserve">${str}</text>`;
 }
 
-let lt = 1.3;
-const ascii = `<rect x="${f(AX + 3 * CW)}" y="${AY + 2 * ALH - 16}" width="${f(26 * CW)}" height="${7 * ALH}" fill="#100d0d" fill-opacity=".9"/>
-${ART.map((l, i) => `<text x="${AX}" y="${AY + i * ALH}" class="art ln" xml:space="preserve" style="animation-delay:${(0.8 + i * 0.03).toFixed(2)}s">${l}</text>`).join("")}
-${SCREEN.map(([row, t]) => { const d = lt; lt += t.length * 0.07 + 0.5; return typed(AX + 4 * CW, AY + row * ALH, t, d.toFixed(2), "neo"); }).join("")}`;
-const SCAN_Y = AY + 2 * ALH - 16, SCAN_H = 7 * ALH;
+const ascii = `<g transform="translate(${AX} ${AY})" class="ln" style="animation-delay:.9s">${retroPc()}</g>`;
 const info = INFO.map(([k, v], i) => {
   const y = BODY + 72 + i * 26, d = (1.9 + i * 0.12).toFixed(2);
   if (!k) return `<text x="${IX}" y="${y}" class="ln ${i ? "dim" : "hi"}" style="animation-delay:${d}s">${v}</text>`;
@@ -192,7 +231,6 @@ const body = `
 <text x="${P}" y="${BODY + 26}"><tspan class="p">~/code</tspan> <tspan class="g">main</tspan></text>
 <text x="${P}" y="${BODY + 50}" class="p">❯</text>${typed(P + 2 * CW, BODY + 50, "fastfetch", 0.3)}
 ${ascii}
-<rect x="${f(AX + 3 * CW)}" y="${SCAN_Y}" width="${f(26 * CW)}" height="20" class="scan"/>
 ${info}${blocks}
 <text x="${P}" y="${LASTY}" class="p ln" style="animation-delay:3.6s">❯</text>
 <rect class="cur" x="${P + 2 * CW}" y="${LASTY - 15}" width="${CW - 1}" height="19"/>`;
@@ -206,16 +244,21 @@ text{font:${FS}px ${MONO};fill:${C.fg}}
 .bar{font:14px ${SANS};fill:${C.fg}}.bar2{font:11px ${SANS};fill:${C.outline}}
 .ws{font:15px ${SANS};fill:${C.outline}}.on{fill:${C.onPrimary};font-weight:700}
 .title{font:500 14px ${SANS};fill:#e4e2df}
-.art{fill:${C.primary};font-size:${FS}px;line-height:1}
+.scrtxt{font:bold 11px ${MONO};fill:#ff3b5c}
+.blk{animation:blink 1s steps(1) infinite}
+.led{animation:led 2.4s ease-in-out infinite}.led2{animation:led 1.3s steps(1) infinite}
+@keyframes led{50%{opacity:.25}}
+.term{animation:term 9s linear infinite}@keyframes term{to{transform:translateY(-132px)}}
+.roll{animation:roll 4s linear infinite}@keyframes roll{from{transform:translateY(-24px)}to{transform:translateY(108px)}}
+.glyph{animation:flick 6s steps(1) infinite}@keyframes flick{0%,100%{opacity:1}31%{opacity:.75}32%{opacity:1}67%{opacity:.85}68%{opacity:1}}
 .ln{opacity:0;animation:in .3s ease-out forwards}
 .k{fill:${C.tertiary};font-weight:700}.hi{fill:${C.primaryFix};font-weight:700}.dim{fill:${C.dim}}
 .p{fill:${C.primary}}.g{fill:${C.sage}}.neo{fill:${C.crimson}}
 .typer{animation-name:type;animation-fill-mode:both}
-.scan{fill:url(#sg);opacity:0;animation:scan 5s linear 3s infinite}
+
 .cur{fill:${C.fg};opacity:0;animation:blink 1s steps(1) 5.6s infinite}
 @keyframes in{to{opacity:1}}
 @keyframes type{from{transform:translateX(0)}to{transform:translateX(var(--w))}}
-@keyframes scan{0%{opacity:1;transform:translateY(0)}90%{opacity:1;transform:translateY(${SCAN_H - 20}px)}100%{opacity:0;transform:translateY(${SCAN_H - 20}px)}}
 @keyframes blink{0%{opacity:1}50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important}.typer{transform:translateX(var(--w))}.scan{display:none}}
 </style>
