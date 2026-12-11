@@ -59,7 +59,7 @@ for (let i = 0; i < 36; i++) {
   rings += `<line x1="${f(CX + Math.cos(a) * R_CAL)}" y1="${f(CY + Math.sin(a) * R_CAL)}" x2="${f(CX + Math.cos(a) * R_OUT)}" y2="${f(CY + Math.sin(a) * R_OUT)}"/>`;
 }
 
-const collision = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="swapnil sharma, mobile and backend engineer">
+const collision = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="swapnil sharma, applied ai engineer">
 <style>
 .bg{fill:#0a0c0f}
 .det{fill:none;stroke:#1a2430;stroke-width:1}
@@ -89,10 +89,11 @@ const collision = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H
 <text class="hud" x="60" y="60">run 2026 · event 0451 · √s = 13.6 tev · b = 3.8 t</text>
 <text class="name" x="60" y="200">swapnil sharma</text>
 <rect class="cur" x="530" y="160" width="26" height="48"/>
-<text class="sub" x="60" y="248">mobile + backend engineer</text>
-<text class="sub" x="60" y="278">react native · node · typescript</text>
-<text class="sub" x="60" y="308">currently: running an llm on a phone, offline</text>
-<text class="hud" x="60" y="372">bangalore, in</text>
+<text class="sub" x="60" y="248" fill="#4fd1c5" style="fill:#4fd1c5">applied ai engineer · mobile + backend</text>
+<text class="sub" x="60" y="278">agents · rag · voice ai · on-device llms</text>
+<text class="sub" x="60" y="308">react native · node · typescript</text>
+<text class="sub" x="60" y="338">currently: running an llm on a phone, offline</text>
+<text class="hud" x="60" y="388">bangalore, in</text>
 <text class="hud" x="${W - 40}" y="60" text-anchor="end">tracks: ${tracks.split("<path").length - 1}</text>
 </svg>`;
 writeFileSync("assets/collision.svg", collision);
@@ -124,11 +125,11 @@ const INFO = [
   ["os", "arch linux (btw)"],
   ["wm", "hyprland"],
   ["shell", "bash"],
-  ["role", "mobile + backend engineer"],
+  ["role", "applied ai engineer (mobile + backend)"],
   ["day job", "ai + mobile @ omelo (pet health)"],
   ["stack", "react native · node · bun · hono"],
   ["db", "postgres · sqlite · turso · redis"],
-  ["ai", "rag from scratch · llama.rn · llm evals"],
+  ["ai", "agents · rag · voice ai · evals · on-device llms"],
   ["now", "tokn: qwen3 0.6b, offline, on a moto g34"],
   ["location", "bangalore"],
 ];

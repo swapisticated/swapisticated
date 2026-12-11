@@ -1,4 +1,4 @@
-<img src="assets/collision.svg" width="100%" alt="swapnil sharma, mobile + backend engineer">
+<img src="assets/collision.svg" width="100%" alt="swapnil sharma, applied ai engineer">
 
 <img src="assets/fetch.svg" width="100%" alt="arch linux, hyprland, react native, node, currently building tokn">
 
