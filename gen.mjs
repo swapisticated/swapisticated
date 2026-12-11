@@ -155,18 +155,18 @@ function retroPc() {
   let keys = "";
   for (let r = 0; r < 3; r++) for (let c = 0; c < 15; c++) keys += `<rect x="${22 + c * 11.5 + r * 2}" y="${268 + r * 5}" width="9" height="3.6" rx="1"/>`;
   // screen sequence, one shared 16s loop
-  const LOOP = 19, LINES = [["wake up, swap..."], ["the matrix", "has you..."], ["follow the", "white rabbit."], ["knock, knock,", "swap."]];
-  const pct = (t) => f((t / LOOP) * 100), CHW = 8.4; // 14px mono
+  const LOOP = 19, LINES = [["wake up,", "swap..."], ["the matrix", "has you..."], ["follow", "the white", "rabbit."], ["knock,", "knock, swap."]];
+  const pct = (t) => f((t / LOOP) * 100), CHW = 12; // 20px mono
   let t0 = 3, css = "", text = "", clips = "", n = 0;
   LINES.forEach((rows, i) => {
     const hold = i === 3 ? 2.2 : 1.4, total = rows.join("").length * 0.08;
     const clearAt = pct(t0 + total + hold);
     let tr = t0;
     rows.forEach((l, r) => {
-      const w = Math.ceil(l.length * CHW) + 4, type = l.length * 0.08, y = rows.length === 1 ? 114 : 104 + r * 20;
+      const w = Math.ceil(l.length * CHW) + 4, type = l.length * 0.08, y = 116 - (rows.length - 1) * 12 + r * 24;
       const a = pct(tr), b = pct(tr + type);
       css += `@keyframes ln${n}{0%,${a}%{transform:translateX(0);animation-timing-function:steps(${l.length})}${b}%,${clearAt}%{transform:translateX(${w}px)}${f(+clearAt + 0.1)}%,100%{transform:translateX(0)}}`;
-      clips += `<clipPath id="sl${n}"><rect x="${88 - w}" y="${y - 15}" width="${w}" height="20" style="animation:ln${n} ${LOOP}s infinite"/></clipPath>`;
+      clips += `<clipPath id="sl${n}"><rect x="${88 - w}" y="${y - 19}" width="${w}" height="26" style="animation:ln${n} ${LOOP}s infinite"/></clipPath>`;
       text += `<text x="88" y="${y}" class="scrtxt" xml:space="preserve" clip-path="url(#sl${n})" filter="url(#bloom)">${l}</text>`;
       tr += type; n++;
     });
@@ -319,7 +319,7 @@ text{font:${FS}px ${MONO};fill:${C.fg}}
 .bga{font:bold ${f(BLH * 0.95)}px ${MONO}}
 .petal{font:bold 16px ${MONO};animation:fall linear infinite}
 @keyframes fall{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--dx),var(--dy)) rotate(200deg)}}
-.scrtxt{font:bold 14px ${MONO};fill:#fddbd4}
+.scrtxt{font:bold 20px ${MONO};fill:#fddbd4}
 @media (prefers-reduced-motion:reduce){.scrtxt{display:none}}
 .blk{animation:blink 1s steps(1) infinite}
 .led{animation:led 2.4s ease-in-out infinite}.led2{animation:led 1.3s steps(1) infinite}
