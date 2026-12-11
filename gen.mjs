@@ -118,29 +118,10 @@ const collision = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H
 writeFileSync("assets/collision.svg", collision);
 
 // ---------- fetch.svg: my actual desktop. wallpaper, ii bar, kitty + fastfetch ----------
-// fastfetch logo = assets/neo.jpg as colored ascii (needs imagemagick)
-import { execFileSync } from "node:child_process";
-const AC = 76, AR = 31, ACW = 6, ALH = 12; // ascii cols, rows, char width, line height
-const npx = execFileSync("magick", ["assets/neo.jpg", "-resize", `${AC}x${AR}!`, "-modulate", "135,120", "-depth", "8", "rgb:-"]);
-const RAMP = " .,:;i1tfLCG08@";
-const hex = (v) => Math.min(255, Math.round(v / 17) * 17).toString(16).padStart(2, "0"); // 16 levels -> longer same-color runs
-const asciiRows = [];
-for (let y = 0; y < AR; y++) {
-  let row = "", run = "", col = "";
-  for (let x = 0; x < AC; x++) {
-    const i = (y * AC + x) * 3, [r, g, b] = [npx[i], npx[i + 1], npx[i + 2]];
-    const l = (0.3 * r + 0.59 * g + 0.11 * b) / 255;
-    const ch = l < 0.2 ? " " : RAMP[Math.min(RAMP.length - 1, Math.round(Math.pow(l, 0.8) * (RAMP.length - 1)))];
-    // tint by brightness: dark rose -> primary -> peach, crimson for the hottest spots
-    const t = Math.min(1, l * 1.25), mix = (a, b, k) => a + (b - a) * k;
-    const [lo, mid, hi] = [[0x58, 0x41, 0x3c], [0xe0, 0xbf, 0xb9], [0xfd, 0xdb, 0xd4]];
-    const rgb = l > 0.92 ? [0xd1, 0x31, 0x4f] : t < 0.6 ? lo.map((v, k) => mix(v, mid[k], t / 0.6)) : mid.map((v, k) => mix(v, hi[k], (t - 0.6) / 0.4));
-    const c = "#" + rgb.map(hex).join("");
-    if (c !== col && run) { row += `<tspan fill="${col}">${run}</tspan>`; run = ""; }
-    col = c; run += ch;
-  }
-  asciiRows.push(row + `<tspan fill="${col}">${run}</tspan>`);
-}
+// fastfetch logo = assets/neo.png: 96x84, pink-tinted, drawn with sharp pixels like kitty icat
+// made with: magick neo.jpg -crop 470x400+20+40 +repage -resize 96x84! -clahe 25x25%+128+3 -colorspace gray clut.png -clut -colors 20 neo.png
+const NW = 96, NH = 84, NS = 4.4; // source px, scale
+const neo = readFileSync("assets/neo.png").toString("base64");
 
 const INFO = [
   ["", "swap@arch"],
@@ -160,7 +141,7 @@ const INFO = [
 const FW = 1200, FH = 600, WX = 24, WY = 60, WW = 1152, WH = 520, BODY = WY + 30;
 const FS = 17, CW = FS * 0.6; // terminal font size, approx mono char width
 const wall = readFileSync("assets/wall.jpg").toString("base64");
-const AX = WX + 30, AY = BODY + 72, IX = AX + AC * ACW + 40;
+const AX = WX + 30, AY = BODY + 62, IX = AX + NW * NS + 50;
 
 // typing: text clipped by a rect that steps open one char at a time
 let clipId = 0, clips = "";
@@ -170,7 +151,11 @@ function typed(x, y, str, delay, cls = "") {
   return `<text x="${x}" y="${y}" clip-path="url(#${id})" class="${cls}" xml:space="preserve">${str}</text>`;
 }
 
-const ascii = asciiRows.map((r, i) => `<text x="${AX}" y="${AY + i * ALH}" class="asc" xml:space="preserve" style="animation-delay:${(0.9 + i * 0.03).toFixed(2)}s">${r}</text>`).join("");
+const NWp = NW * NS, NHp = NH * NS;
+let crt = "";
+for (let y = 0; y < NH; y += 2) crt += `<rect x="${AX}" y="${f(AY + y * NS)}" width="${f(NWp)}" height=".8" fill="#000" fill-opacity=".28"/>`;
+const ascii = `<clipPath id="nr"><rect x="${AX}" y="${AY}" width="${f(NWp)}" height="${f(NHp)}" rx="6" class="print"/></clipPath>
+<g clip-path="url(#nr)"><image x="${AX}" y="${AY}" width="${f(NWp)}" height="${f(NHp)}" style="image-rendering:pixelated" href="data:image/png;base64,${neo}"/>${crt}</g>`;
 const info = INFO.map(([k, v], i) => {
   const y = AY + 10 + i * 26, d = (1.9 + i * 0.12).toFixed(2);
   if (!k) return `<text x="${IX}" y="${y}" class="ln ${i ? "dim" : "hi"}" style="animation-delay:${d}s">${v}</text>`;
@@ -196,7 +181,7 @@ const body = `
 <text x="${P}" y="${BODY + 26}"><tspan class="p">~/code</tspan> <tspan class="g">main</tspan></text>
 <text x="${P}" y="${BODY + 50}" class="p">❯</text>${typed(P + 2 * CW, BODY + 50, "fastfetch", 0.3)}
 ${ascii}
-<rect x="${AX - 4}" y="${AY - ALH}" width="${AC * ACW + 8}" height="26" class="scan"/>
+<rect x="${AX}" y="${AY}" width="${f(NWp)}" height="26" class="scan"/>
 ${info}${blocks}
 <text x="${P}" y="${LASTY}" class="p ln" style="animation-delay:3.6s">❯</text>${typed(P + 2 * CW, LASTY, WAKE, 4.4, "neo")}
 <rect class="cur" x="${P + 2 * CW + WAKE.length * CW + 4}" y="${LASTY - 15}" width="${CW - 1}" height="19"/>`;
@@ -210,7 +195,8 @@ text{font:${FS}px ${MONO};fill:${C.fg}}
 .bar{font:14px ${SANS};fill:${C.fg}}.bar2{font:11px ${SANS};fill:${C.outline}}
 .ws{font:15px ${SANS};fill:${C.outline}}.on{fill:${C.onPrimary};font-weight:700}
 .title{font:500 14px ${SANS};fill:#e4e2df}
-.asc{font:bold 10px ${MONO};opacity:0;animation:in .2s ease-out forwards}
+.print{transform-origin:0 ${AY}px;animation:print 1.6s steps(42) .9s both}
+@keyframes print{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 .ln{opacity:0;animation:in .3s ease-out forwards}
 .k{fill:${C.tertiary};font-weight:700}.hi{fill:${C.primaryFix};font-weight:700}.dim{fill:${C.dim}}
 .p{fill:${C.primary}}.g{fill:${C.sage}}.neo{fill:${C.crimson}}
@@ -219,9 +205,9 @@ text{font:${FS}px ${MONO};fill:${C.fg}}
 .cur{fill:${C.fg};opacity:0;animation:blink 1s steps(1) 5.6s infinite}
 @keyframes in{to{opacity:1}}
 @keyframes type{from{transform:translateX(0)}to{transform:translateX(var(--w))}}
-@keyframes scan{0%{opacity:1;transform:translateY(0)}90%{opacity:1;transform:translateY(${AR * ALH}px)}100%{opacity:0;transform:translateY(${AR * ALH}px)}}
+@keyframes scan{0%{opacity:1;transform:translateY(0)}90%{opacity:1;transform:translateY(${f(NHp - 26)}px)}100%{opacity:0;transform:translateY(${f(NHp - 26)}px)}}
 @keyframes blink{0%{opacity:1}50%{opacity:0}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important}.typer{transform:translateX(var(--w))}.scan{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important}.typer{transform:translateX(var(--w))}.scan{display:none}.print{transform:none}}
 </style>
 <g clip-path="url(#r)">
 <image width="${FW}" height="${FH}" preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,${wall}"/>
