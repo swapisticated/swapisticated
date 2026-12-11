@@ -120,7 +120,7 @@ writeFileSync("assets/collision.svg", collision);
 // ---------- fetch.svg: my actual desktop. wallpaper, ii bar, kitty + fastfetch ----------
 // fastfetch logo = assets/neo.png: 96x84, pink-tinted, drawn with sharp pixels like kitty icat
 // made with: magick neo.jpg -crop 470x400+20+40 +repage -resize 96x84! -clahe 25x25%+128+3 -colorspace gray clut.png -clut -colors 20 neo.png
-const NW = 96, NH = 84, NS = 4.4; // source px, scale
+const NW = 96, NH = 84, NS = 3.1; // source px, scale
 const neo = readFileSync("assets/neo.png").toString("base64");
 
 const INFO = [
@@ -141,7 +141,7 @@ const INFO = [
 const FW = 1200, FH = 600, WX = 24, WY = 60, WW = 1152, WH = 520, BODY = WY + 30;
 const FS = 17, CW = FS * 0.6; // terminal font size, approx mono char width
 const wall = readFileSync("assets/wall.jpg").toString("base64");
-const AX = WX + 30, AY = BODY + 62, IX = AX + NW * NS + 50;
+const AX = WX + 40, AY = BODY + 92, IX = AX + NW * NS + 70;
 
 // typing: text clipped by a rect that steps open one char at a time
 let clipId = 0, clips = "";
@@ -153,16 +153,16 @@ function typed(x, y, str, delay, cls = "") {
 
 const NWp = NW * NS, NHp = NH * NS;
 let crt = "";
-for (let y = 0; y < NH; y += 2) crt += `<rect x="${AX}" y="${f(AY + y * NS)}" width="${f(NWp)}" height=".8" fill="#000" fill-opacity=".28"/>`;
+for (let y = 0; y < NH; y += 2) crt += `<rect x="${AX}" y="${f(AY + y * NS)}" width="${f(NWp)}" height=".8" fill="#000" fill-opacity=".14"/>`;
 const ascii = `<clipPath id="nr"><rect x="${AX}" y="${AY}" width="${f(NWp)}" height="${f(NHp)}" rx="6" class="print"/></clipPath>
-<g clip-path="url(#nr)"><image x="${AX}" y="${AY}" width="${f(NWp)}" height="${f(NHp)}" style="image-rendering:pixelated" href="data:image/png;base64,${neo}"/>${crt}</g>`;
+<g clip-path="url(#nr)"><image x="${AX}" y="${AY}" width="${f(NWp)}" height="${f(NHp)}" style="image-rendering:pixelated" opacity=".85" href="data:image/png;base64,${neo}"/>${crt}</g>`;
 const info = INFO.map(([k, v], i) => {
-  const y = AY + 10 + i * 26, d = (1.9 + i * 0.12).toFixed(2);
+  const y = BODY + 72 + i * 26, d = (1.9 + i * 0.12).toFixed(2);
   if (!k) return `<text x="${IX}" y="${y}" class="ln ${i ? "dim" : "hi"}" style="animation-delay:${d}s">${v}</text>`;
   return `<text x="${IX}" y="${y}" class="ln" style="animation-delay:${d}s" xml:space="preserve"><tspan class="k">${k.padEnd(10)}</tspan><tspan>${v}</tspan></text>`;
 }).join("");
 const PAL = [C.bg, "#58413c", C.primary, C.primaryFix, C.tertiary, C.sage, C.cyan, C.fg];
-const by = AY + 10 + INFO.length * 26 - 8;
+const by = BODY + 72 + INFO.length * 26 - 8;
 const blocks = PAL.map((c, i) => `<rect x="${IX + i * 32}" y="${by}" width="32" height="18" fill="${c}" class="ln" style="animation-delay:${(1.9 + INFO.length * 0.12).toFixed(2)}s"/>`).join("");
 
 // ii-style pill bar
