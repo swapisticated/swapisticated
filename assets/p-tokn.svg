@@ -16,5 +16,5 @@ text{font:15px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Libe
 <rect x="470" y="58" width="68" height="24" rx="10" fill="#e0bfb9"/><text x="480" y="75" class="sm" style="fill:#402b27">why purr?</text>
 <rect x="420" y="94" width="112" height="78" rx="10" fill="#2d2928"/>
 <text x="428" y="114" class="sm tk" style="fill:#e9e1df;animation-delay:0.40s">cats</text><text x="478" y="114" class="sm tk" style="fill:#e9e1df;animation-delay:0.75s">purr</text><text x="428" y="130" class="sm tk" style="fill:#e9e1df;animation-delay:1.10s">when</text><text x="478" y="130" class="sm tk" style="fill:#e9e1df;animation-delay:1.45s">they</text><text x="428" y="146" class="sm tk" style="fill:#e9e1df;animation-delay:1.80s">feel</text><text x="478" y="146" class="sm tk" style="fill:#e9e1df;animation-delay:2.15s">safe</text><text x="428" y="162" class="sm tk" style="fill:#e9e1df;animation-delay:2.50s">and</text><text x="478" y="162" class="sm tk" style="fill:#e9e1df;animation-delay:2.85s">calm.</text>
-<text x="480" y="250" class="sm" text-anchor="middle" style="fill:#d1314f">✕ no network</text>
+<text x="480" y="250" class="sm" text-anchor="middle" style="fill:#c98b8f">✕ no network</text>
 </svg>

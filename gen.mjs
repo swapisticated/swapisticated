@@ -6,7 +6,7 @@ const C = {
   bg: "#161312", surf: "#1e1b1a", fg: "#e9e1df", fgv: "#ccc5c3", outline: "#968f8e",
   dim: "#4a4645", primary: "#e0bfb9", primaryFix: "#fddbd4", onPrimary: "#402b27",
   tertiary: "#e7bdb4", sage: "#becab8", cyan: "#0DB7D4", stem: "#8fae7a", floret: "#f1eee4",
-  crimson: "#d1314f", slate: "#e7bdb4",
+  crimson: "#c98b8f", slate: "#e7bdb4",
 };
 const MONO = "ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace";
 const SANS = "'Google Sans Flex','Rubik','Inter',system-ui,'Noto Sans CJK JP',sans-serif";
@@ -159,15 +159,15 @@ function retroPc() {
   return `<defs>
 <linearGradient id="beige" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1e9de"/><stop offset=".55" stop-color="#d6cbbb"/><stop offset="1" stop-color="#a99d8b"/></linearGradient>
 <linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a99d8b"/><stop offset="1" stop-color="#7d7264"/></linearGradient>
-<linearGradient id="ped" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3203b"/><stop offset="1" stop-color="#4a0812"/></linearGradient>
-<radialGradient id="scr" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#2a1416"/><stop offset="1" stop-color="#0c0707"/></radialGradient>
+<linearGradient id="ped" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6862"/><stop offset="1" stop-color="#2e2321"/></linearGradient>
+<radialGradient id="scr" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#241a19"/><stop offset="1" stop-color="#0c0707"/></radialGradient>
 <radialGradient id="spot" cx=".45" cy=".35" r=".6"><stop offset="0" stop-color="#fddbd4" stop-opacity=".10"/><stop offset="1" stop-color="#fddbd4" stop-opacity="0"/></radialGradient>
 <filter id="bloom" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <clipPath id="scrclip"><rect x="80" y="54" width="160" height="108" rx="14"/></clipPath>
 <pattern id="lines" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" fill-opacity=".35"/></pattern>
 </defs>
 <ellipse cx="160" cy="170" rx="190" ry="170" fill="url(#spot)"/>
-<rect x="0" y="282" width="320" height="48" fill="url(#ped)"/><rect x="0" y="276" width="320" height="7" fill="#d1314f"/>
+<rect x="0" y="282" width="320" height="48" fill="url(#ped)"/><rect x="0" y="276" width="320" height="7" fill="#e0bfb9"/>
 <rect x="40" y="208" width="232" height="70" rx="4" fill="url(#beige)"/><rect x="272" y="212" width="14" height="66" fill="url(#side)"/>
 <g fill="#8a7f70">${vent}</g>
 <rect x="160" y="222" width="96" height="14" rx="2" fill="#2a2524"/><rect x="160" y="244" width="96" height="14" rx="2" fill="#2a2524"/>
@@ -176,19 +176,19 @@ function retroPc() {
 <rect x="70" y="44" width="180" height="128" rx="10" fill="#1b1716"/>
 <rect x="80" y="54" width="160" height="108" rx="14" fill="url(#scr)"/>
 <g clip-path="url(#scrclip)">
-<g fill="#5c3a3a" fill-opacity=".45" class="term">${term}${term.replace(/y="(\d+)"/g, (m, y) => `y="${+y + 132}"`)}</g>
-<g class="swap"><g fill="#ff3b5c" filter="url(#bloom)" class="glyph">${pix}<rect x="${sx + tw + 8}" y="${sy + 5}" width="${px * 2}" height="${px * 6}" class="blk"/></g></g>
+<g fill="#6b5450" fill-opacity=".45" class="term">${term}${term.replace(/y="(\d+)"/g, (m, y) => `y="${+y + 132}"`)}</g>
+<g class="swap"><g fill="#fddbd4" filter="url(#bloom)" class="glyph">${pix}<rect x="${sx + tw + 8}" y="${sy + 5}" width="${px * 2}" height="${px * 6}" class="blk"/></g></g>
 ${seq.text}
 <rect x="80" y="54" width="160" height="108" fill="url(#lines)"/>
-<rect x="80" y="54" width="160" height="24" fill="#ff3b5c" fill-opacity=".05" class="roll"/>
+<rect x="80" y="54" width="160" height="24" fill="#fddbd4" fill-opacity=".05" class="roll"/>
 </g>
 ${seq.clips}
 <path d="M84 60 Q120 54 160 56" stroke="#fff" stroke-opacity=".12" stroke-width="3" fill="none" stroke-linecap="round"/>
 <g fill="#8a7f70">${grill}</g>
 <rect x="150" y="183" width="22" height="6" rx="2" fill="#bfb3a2"/><circle cx="190" cy="186" r="3" fill="#bfb3a2"/><circle cx="202" cy="186" r="3" fill="#bfb3a2"/>
-<rect x="226" y="180" width="14" height="12" rx="3" fill="#bfb3a2" stroke="#8a7f70"/><circle cx="246" cy="186" r="2.2" fill="#ff3b5c" class="led"/>
+<rect x="226" y="180" width="14" height="12" rx="3" fill="#bfb3a2" stroke="#8a7f70"/><circle cx="246" cy="186" r="2.2" fill="#fddbd4" class="led"/>
 <path d="M14 266 L208 266 L214 286 L8 286 Z" fill="url(#beige)"/><g fill="#a99d8b">${keys}</g>
-<rect x="228" y="266" width="32" height="20" rx="10" fill="url(#beige)"/><rect x="236" y="266" width="16" height="7" rx="3.5" fill="#d1314f"/>`;
+<rect x="228" y="266" width="32" height="20" rx="10" fill="url(#beige)"/><rect x="236" y="266" width="16" height="7" rx="3.5" fill="#e0bfb9"/>`;
 }
 
 const INFO = [
@@ -258,7 +258,7 @@ text{font:${FS}px ${MONO};fill:${C.fg}}
 .bar{font:14px ${SANS};fill:${C.fg}}.bar2{font:11px ${SANS};fill:${C.outline}}
 .ws{font:15px ${SANS};fill:${C.outline}}.on{fill:${C.onPrimary};font-weight:700}
 .title{font:500 14px ${SANS};fill:#e4e2df}
-.scrtxt{font:bold 10px ${MONO};fill:#ff3b5c}
+.scrtxt{font:bold 10px ${MONO};fill:#fddbd4}
 @media (prefers-reduced-motion:reduce){.scrtxt{display:none}}
 .blk{animation:blink 1s steps(1) infinite}
 .led{animation:led 2.4s ease-in-out infinite}.led2{animation:led 1.3s steps(1) infinite}

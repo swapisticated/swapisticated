@@ -15,7 +15,7 @@ text{font:15px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Libe
 <line x1="350" y1="250" x2="570" y2="250" class="ol"/><line x1="350" y1="250" x2="350" y2="40" class="ol"/>
 <line x1="350" y1="250" x2="530" y2="80" stroke="#e0bfb9" stroke-width="2"/><circle cx="530" cy="80" r="4" fill="#e0bfb9"/><text x="536" y="76" class="sm" style="fill:#e0bfb9">cats</text>
 <line x1="350" y1="250" x2="555" y2="215" stroke="#becab8" stroke-width="2"/><circle cx="555" cy="215" r="4" fill="#becab8"/><text x="545" y="236" class="sm" style="fill:#becab8">dogs</text>
-<g class="q"><line x1="350" y1="250" x2="490" y2="105" stroke="#d1314f" stroke-width="2.5"/><circle cx="490" cy="105" r="5" fill="#d1314f"/></g>
-<text x="372" y="60" class="sm" style="fill:#d1314f">q: why do cats purr?</text>
+<g class="q"><line x1="350" y1="250" x2="490" y2="105" stroke="#c98b8f" stroke-width="2.5"/><circle cx="490" cy="105" r="5" fill="#c98b8f"/></g>
+<text x="372" y="60" class="sm" style="fill:#c98b8f">q: why do cats purr?</text>
 <text x="372" y="80" class="sm sc">cats 0.707 · dogs 0.308</text>
 </svg>

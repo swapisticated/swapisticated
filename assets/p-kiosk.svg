@@ -20,5 +20,5 @@ text{font:15px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Libe
 <g class="pop"><rect x="410" y="110" width="146" height="110" rx="12" fill="#2d2928" stroke="#4a4645"/>
 <rect x="470" y="122" width="78" height="22" rx="9" fill="#e0bfb9" class="m" style="animation-delay:0s"/><text x="478" y="137" class="sm m" style="fill:#402b27">refund policy?</text>
 <rect x="418" y="152" width="120" height="40" rx="9" fill="#161312" class="m" style="animation-delay:.6s"/><text x="426" y="168" class="sm m" style="fill:#e9e1df;animation-delay:.6s">30 days, from</text><text x="426" y="183" class="sm m" style="fill:#e9e1df;animation-delay:.6s">your own docs.</text></g>
-<circle cx="540" cy="244" r="14" fill="#d1314f" class="pl"/>
+<circle cx="540" cy="244" r="14" fill="#c98b8f" class="pl"/>
 </svg>
