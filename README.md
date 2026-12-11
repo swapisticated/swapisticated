@@ -19,4 +19,4 @@
 
 <a href="https://linkedin.com/in/swapisticated"><img src="assets/btn-linkedin.svg" height="40" alt="linkedin"></a> <a href="mailto:swapnilsharma806@gmail.com"><img src="assets/btn-mail.svg" height="40" alt="mail"></a>
 
-<sub>header: a collision event that grows into my wallpaper. stems are tracks, umbels are secondary vertices, florets are detector hits, the cyan lines are muons. card: my actual desktop, wallpaper + matugen colors. all drawn by <a href="gen.mjs">gen.mjs</a>, no widgets.</sub>
+<sub>header: a collision event that grows into flowers. stems are tracks, umbels are secondary vertices, florets are detector hits, cyan lines are muons. card: my desktop, matugen colors, wallpaper by lisa fotios (pexels). all drawn by <a href="gen.mjs">gen.mjs</a>, no widgets.</sub>

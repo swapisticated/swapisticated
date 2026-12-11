@@ -225,13 +225,13 @@ text{font:${FS}px ${MONO};fill:${C.fg}}
 </style>
 <g clip-path="url(#r)">
 <image width="${FW}" height="${FH}" preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,${wall}"/>
-<rect width="${FW}" height="${FH}" fill="#000" fill-opacity=".2"/>
+<rect width="${FW}" height="${FH}" fill="#000" fill-opacity=".1"/>
 ${pill(12, 40)}<circle cx="32" cy="28" r="12" fill="${C.primary}"/>
 ${pill(60, 150)}<text x="80" y="24" class="bar2">kitty</text><text x="80" y="40" class="bar">~/code</text>
 ${pill(218, 210)}<text x="238" y="33" class="bar" xml:space="preserve">cpu 14%   ram 61%   50°</text>
 ${pill(wsX, 200)}${ws}
 ${pill(FW - 172, 160)}<text x="${FW - 92}" y="33" class="bar" text-anchor="middle">thu 11 · 22:47</text>
-<rect x="${WX}" y="${WY}" width="${WW}" height="${WH}" rx="18" fill="${C.bg}" fill-opacity=".86" stroke="#91918e" stroke-opacity=".47"/>
+<rect x="${WX}" y="${WY}" width="${WW}" height="${WH}" rx="18" fill="${C.bg}" fill-opacity=".72" stroke="#91918e" stroke-opacity=".47"/>
 <text x="${WX + WW / 2}" y="${WY + 20}" class="title" text-anchor="middle">kitty</text>
 ${[0, 1, 2].map((i) => `<circle cx="${WX + WW - 20 - i * 22}" cy="${WY + 15}" r="5.5" fill="#e4e2df" fill-opacity="${i ? 0.5 : 0.9}"/>`).join("")}
 ${body}
