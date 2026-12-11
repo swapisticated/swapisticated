@@ -1,6 +1,7 @@
 // node gen.mjs -> assets/collision.svg + assets/fetch.svg
 // palette = my matugen colors (illogical-impulse), wallpaper = assets/wall.jpg
 import { writeFileSync, readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process"; // needs imagemagick for the ascii wallpaper
 
 const C = {
   bg: "#161312", surf: "#1e1b1a", fg: "#e9e1df", fgv: "#ccc5c3", outline: "#968f8e",
@@ -139,16 +140,22 @@ function retroPc() {
   let keys = "";
   for (let r = 0; r < 3; r++) for (let c = 0; c < 15; c++) keys += `<rect x="${22 + c * 11.5 + r * 2}" y="${268 + r * 5}" width="9" height="3.6" rx="1"/>`;
   // screen sequence, one shared 16s loop
-  const LOOP = 19, LINES = ["wake up, neo...", "the matrix has you...", "follow the white rabbit.", "knock, knock, neo."];
-  const pct = (t) => f((t / LOOP) * 100);
-  let t0 = 3, css = "", text = "", clips = "";
-  LINES.forEach((l, i) => {
-    const w = Math.ceil(l.length * 6) + 4, type = l.length * 0.08, hold = i === 3 ? 2.2 : 1.4;
-    const a = pct(t0), b = pct(t0 + type), c = pct(t0 + type + hold);
-    css += `@keyframes ln${i}{0%,${a}%{transform:translateX(0);animation-timing-function:steps(${l.length})}${b}%,${c}%{transform:translateX(${w}px)}${f(+c + 0.1)}%,100%{transform:translateX(0)}}`;
-    clips += `<clipPath id="sl${i}"><rect x="${86 - w}" y="96" width="${w}" height="20" style="animation:ln${i} ${LOOP}s infinite"/></clipPath>`;
-    text += `<text x="86" y="110" class="scrtxt" xml:space="preserve" clip-path="url(#sl${i})" filter="url(#bloom)">${l}</text>`;
-    t0 += type + hold + 0.3;
+  const LOOP = 19, LINES = [["wake up, neo..."], ["the matrix", "has you..."], ["follow the", "white rabbit."], ["knock, knock,", "neo."]];
+  const pct = (t) => f((t / LOOP) * 100), CHW = 8.4; // 14px mono
+  let t0 = 3, css = "", text = "", clips = "", n = 0;
+  LINES.forEach((rows, i) => {
+    const hold = i === 3 ? 2.2 : 1.4, total = rows.join("").length * 0.08;
+    const clearAt = pct(t0 + total + hold);
+    let tr = t0;
+    rows.forEach((l, r) => {
+      const w = Math.ceil(l.length * CHW) + 4, type = l.length * 0.08, y = rows.length === 1 ? 114 : 104 + r * 20;
+      const a = pct(tr), b = pct(tr + type);
+      css += `@keyframes ln${n}{0%,${a}%{transform:translateX(0);animation-timing-function:steps(${l.length})}${b}%,${clearAt}%{transform:translateX(${w}px)}${f(+clearAt + 0.1)}%,100%{transform:translateX(0)}}`;
+      clips += `<clipPath id="sl${n}"><rect x="${88 - w}" y="${y - 15}" width="${w}" height="20" style="animation:ln${n} ${LOOP}s infinite"/></clipPath>`;
+      text += `<text x="88" y="${y}" class="scrtxt" xml:space="preserve" clip-path="url(#sl${n})" filter="url(#bloom)">${l}</text>`;
+      tr += type; n++;
+    });
+    t0 += total + hold + 0.3;
   });
   css += `.swap{animation:swap ${LOOP}s steps(1) infinite}@keyframes swap{0%{opacity:1}${pct(2.8)}%{opacity:0}${pct(t0)}%,100%{opacity:1}}`;
   const seq = { text: `<style>${css}</style>` + text, clips };
@@ -208,7 +215,29 @@ const INFO = [
 
 const FW = 1200, FH = 600, WX = 24, WY = 60, WW = 1152, WH = 520, BODY = WY + 30;
 const FS = 17, CW = FS * 0.6; // terminal font size, approx mono char width
-const wall = readFileSync("assets/wall.jpg").toString("base64");
+// wallpaper as colored ascii: each char takes its pixel's color, brighter = denser char
+const BC = 167, BR = 46, BCW = FW / BC, BLH = FH / BR;
+const bpx = execFileSync("magick", ["assets/wall.jpg", "-resize", `${BC}x${BR}!`, "-modulate", "150,135", "-gamma", "1.3", "-depth", "8", "rgb:-"]);
+const BRAMP = " .,:;+*%#@";
+const q = (v) => Math.min(255, Math.round(v / 24) * 24).toString(16).padStart(2, "0"); // coarse colors -> long runs
+let bg = "";
+for (let y = 0; y < BR; y++) {
+  let row = "", run = "", col = "";
+  for (let x = 0; x < BC; x++) {
+    const i = (y * BC + x) * 3, l = (0.3 * bpx[i] + 0.59 * bpx[i + 1] + 0.11 * bpx[i + 2]) / 255;
+    const ch = BRAMP[Math.max(1, Math.min(9, Math.round(Math.pow(l, 0.7) * 10)))], c = "#" + q(bpx[i]) + q(bpx[i + 1]) + q(bpx[i + 2]);
+    if (c !== col && run) { row += `<tspan fill="${col}">${run}</tspan>`; run = ""; }
+    col = c; run += ch;
+  }
+  bg += `<text x="0" y="${f((y + 0.85) * BLH)}" class="bga" xml:space="preserve" textLength="${FW}" lengthAdjust="spacingAndGlyphs">${row}<tspan fill="${col}">${run}</tspan></text>`;
+}
+// a few petals drifting down
+seed = 5;
+let petals = "";
+for (let i = 0; i < 26; i++) {
+  const dur = 7 + rnd() * 7;
+  petals += `<text x="${f(rnd() * FW)}" y="${f(-20 - rnd() * 40)}" class="petal" style="--dx:${f(-80 + rnd() * 60)}px;--dy:${f(FH + 60)}px;animation-duration:${f(dur)}s;animation-delay:-${f(rnd() * dur)}s;fill:${[C.primaryFix, C.primary, C.tertiary, "#f3c6dc"][i % 4]}">${["*", "+", "·", "*"][i % 4]}</text>`;
+}
 const AX = WX + 40, AY = BODY + 60, IX = AX + ART_W + 50;
 
 // typing: text clipped by a rect that steps open one char at a time
@@ -258,7 +287,10 @@ text{font:${FS}px ${MONO};fill:${C.fg}}
 .bar{font:14px ${SANS};fill:${C.fg}}.bar2{font:11px ${SANS};fill:${C.outline}}
 .ws{font:15px ${SANS};fill:${C.outline}}.on{fill:${C.onPrimary};font-weight:700}
 .title{font:500 14px ${SANS};fill:#e4e2df}
-.scrtxt{font:bold 10px ${MONO};fill:#fddbd4}
+.bga{font:bold ${f(BLH * 0.95)}px ${MONO}}
+.petal{font:bold 13px ${MONO};animation:fall linear infinite}
+@keyframes fall{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--dx),var(--dy)) rotate(200deg)}}
+.scrtxt{font:bold 14px ${MONO};fill:#fddbd4}
 @media (prefers-reduced-motion:reduce){.scrtxt{display:none}}
 .blk{animation:blink 1s steps(1) infinite}
 .led{animation:led 2.4s ease-in-out infinite}.led2{animation:led 1.3s steps(1) infinite}
@@ -278,14 +310,14 @@ text{font:${FS}px ${MONO};fill:${C.fg}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important}.typer{transform:translateX(var(--w))}.scan{display:none}}
 </style>
 <g clip-path="url(#r)">
-<image width="${FW}" height="${FH}" preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,${wall}"/>
-<rect width="${FW}" height="${FH}" fill="#000" fill-opacity=".1"/>
+<rect width="${FW}" height="${FH}" fill="#0e0b0b"/>
+<g>${bg}</g><g>${petals}</g>
 ${pill(12, 40)}<circle cx="32" cy="28" r="12" fill="${C.primary}"/>
 ${pill(60, 150)}<text x="80" y="24" class="bar2">kitty</text><text x="80" y="40" class="bar">~/code</text>
 ${pill(218, 210)}<text x="238" y="33" class="bar" xml:space="preserve">cpu 14%   ram 61%   50°</text>
 ${pill(wsX, 200)}${ws}
 ${pill(FW - 172, 160)}<text x="${FW - 92}" y="33" class="bar" text-anchor="middle">thu 11 · 22:47</text>
-<rect x="${WX}" y="${WY}" width="${WW}" height="${WH}" rx="18" fill="${C.bg}" fill-opacity=".72" stroke="#91918e" stroke-opacity=".47"/>
+<rect x="${WX}" y="${WY}" width="${WW}" height="${WH}" rx="18" fill="${C.bg}" fill-opacity=".74" stroke="#91918e" stroke-opacity=".47"/>
 <text x="${WX + WW / 2}" y="${WY + 20}" class="title" text-anchor="middle">kitty</text>
 ${[0, 1, 2].map((i) => `<circle cx="${WX + WW - 20 - i * 22}" cy="${WY + 15}" r="5.5" fill="#e4e2df" fill-opacity="${i ? 0.5 : 0.9}"/>`).join("")}
 ${body}
