@@ -118,10 +118,21 @@ const collision = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H
 writeFileSync("assets/collision.svg", collision);
 
 // ---------- fetch.svg: my actual desktop. wallpaper, ii bar, kitty + fastfetch ----------
-// fastfetch logo = assets/neo.png: 96x84, pink-tinted, drawn with sharp pixels like kitty icat
-// made with: magick neo.jpg -crop 470x400+20+40 +repage -resize 96x84! -clahe 25x25%+128+3 -colorspace gray clut.png -clut -colors 20 neo.png
-const NW = 96, NH = 84, NS = 3.1; // source px, scale
-const neo = readFileSync("assets/neo.png").toString("base64");
+// fastfetch logo = a hand-drawn crt + keyboard; the matrix lines type themselves on the screen
+const ART = [
+  "╭" + "─".repeat(30) + "╮",
+  "│ ╭" + "─".repeat(26) + "╮ │",
+  ...Array(7).fill("│ │" + " ".repeat(26) + "│ │"),
+  "│ ╰" + "─".repeat(26) + "╯ │",
+  "│ " + "=".repeat(10) + " ".repeat(13) + "o" + " " + "o" + " ".repeat(3) + "│",
+  "╰" + "─".repeat(30) + "╯",
+  " ".repeat(12) + "│" + " ".repeat(6) + "│",
+  " ".repeat(6) + "╭" + "─".repeat(5) + "┴" + "─".repeat(6) + "┴" + "─".repeat(5) + "╮",
+  " ".repeat(6) + "│" + "[]".repeat(9) + "│",
+  " ".repeat(6) + "╰" + "─".repeat(18) + "╯",
+];
+const SCREEN = [[3, "wake up, neo..."], [4, "the matrix has you..."], [5, "follow the white rabbit."], [7, "knock, knock, neo."]];
+const ALH = 20, ART_W = 32;
 
 const INFO = [
   ["", "swap@arch"],
@@ -141,7 +152,7 @@ const INFO = [
 const FW = 1200, FH = 600, WX = 24, WY = 60, WW = 1152, WH = 520, BODY = WY + 30;
 const FS = 17, CW = FS * 0.6; // terminal font size, approx mono char width
 const wall = readFileSync("assets/wall.jpg").toString("base64");
-const AX = WX + 40, AY = BODY + 92, IX = AX + NW * NS + 70;
+const AX = WX + 40, AY = BODY + 82, IX = AX + ART_W * CW + 60;
 
 // typing: text clipped by a rect that steps open one char at a time
 let clipId = 0, clips = "";
@@ -151,11 +162,11 @@ function typed(x, y, str, delay, cls = "") {
   return `<text x="${x}" y="${y}" clip-path="url(#${id})" class="${cls}" xml:space="preserve">${str}</text>`;
 }
 
-const NWp = NW * NS, NHp = NH * NS;
-let crt = "";
-for (let y = 0; y < NH; y += 2) crt += `<rect x="${AX}" y="${f(AY + y * NS)}" width="${f(NWp)}" height=".8" fill="#000" fill-opacity=".14"/>`;
-const ascii = `<clipPath id="nr"><rect x="${AX}" y="${AY}" width="${f(NWp)}" height="${f(NHp)}" rx="6" class="print"/></clipPath>
-<g clip-path="url(#nr)"><image x="${AX}" y="${AY}" width="${f(NWp)}" height="${f(NHp)}" style="image-rendering:pixelated" opacity=".85" href="data:image/png;base64,${neo}"/>${crt}</g>`;
+let lt = 1.3;
+const ascii = `<rect x="${f(AX + 3 * CW)}" y="${AY + 2 * ALH - 16}" width="${f(26 * CW)}" height="${7 * ALH}" fill="#100d0d" fill-opacity=".9"/>
+${ART.map((l, i) => `<text x="${AX}" y="${AY + i * ALH}" class="art ln" xml:space="preserve" style="animation-delay:${(0.8 + i * 0.03).toFixed(2)}s">${l}</text>`).join("")}
+${SCREEN.map(([row, t]) => { const d = lt; lt += t.length * 0.07 + 0.5; return typed(AX + 4 * CW, AY + row * ALH, t, d.toFixed(2), "neo"); }).join("")}`;
+const SCAN_Y = AY + 2 * ALH - 16, SCAN_H = 7 * ALH;
 const info = INFO.map(([k, v], i) => {
   const y = BODY + 72 + i * 26, d = (1.9 + i * 0.12).toFixed(2);
   if (!k) return `<text x="${IX}" y="${y}" class="ln ${i ? "dim" : "hi"}" style="animation-delay:${d}s">${v}</text>`;
@@ -176,15 +187,15 @@ const ws = WS.map((g, i) => {
     : `<text x="${x}" y="33" text-anchor="middle" class="ws">${g}</text>`;
 }).join("");
 
-const P = WX + 30, LASTY = WY + WH - 22, WAKE = "wake up, neo...";
+const P = WX + 30, LASTY = WY + WH - 22;
 const body = `
 <text x="${P}" y="${BODY + 26}"><tspan class="p">~/code</tspan> <tspan class="g">main</tspan></text>
 <text x="${P}" y="${BODY + 50}" class="p">❯</text>${typed(P + 2 * CW, BODY + 50, "fastfetch", 0.3)}
 ${ascii}
-<rect x="${AX}" y="${AY}" width="${f(NWp)}" height="26" class="scan"/>
+<rect x="${f(AX + 3 * CW)}" y="${SCAN_Y}" width="${f(26 * CW)}" height="20" class="scan"/>
 ${info}${blocks}
-<text x="${P}" y="${LASTY}" class="p ln" style="animation-delay:3.6s">❯</text>${typed(P + 2 * CW, LASTY, WAKE, 4.4, "neo")}
-<rect class="cur" x="${P + 2 * CW + WAKE.length * CW + 4}" y="${LASTY - 15}" width="${CW - 1}" height="19"/>`;
+<text x="${P}" y="${LASTY}" class="p ln" style="animation-delay:3.6s">❯</text>
+<rect class="cur" x="${P + 2 * CW}" y="${LASTY - 15}" width="${CW - 1}" height="19"/>`;
 
 const fetchSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${FW} ${FH}" width="${FW}" height="${FH}" role="img" aria-label="my desktop: hyprland, kitty running fastfetch, wake up neo">
 <defs><clipPath id="r"><rect width="${FW}" height="${FH}" rx="18"/></clipPath>
@@ -195,8 +206,7 @@ text{font:${FS}px ${MONO};fill:${C.fg}}
 .bar{font:14px ${SANS};fill:${C.fg}}.bar2{font:11px ${SANS};fill:${C.outline}}
 .ws{font:15px ${SANS};fill:${C.outline}}.on{fill:${C.onPrimary};font-weight:700}
 .title{font:500 14px ${SANS};fill:#e4e2df}
-.print{transform-origin:0 ${AY}px;animation:print 1.6s steps(42) .9s both}
-@keyframes print{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.art{fill:${C.primary};font-size:${FS}px;line-height:1}
 .ln{opacity:0;animation:in .3s ease-out forwards}
 .k{fill:${C.tertiary};font-weight:700}.hi{fill:${C.primaryFix};font-weight:700}.dim{fill:${C.dim}}
 .p{fill:${C.primary}}.g{fill:${C.sage}}.neo{fill:${C.crimson}}
@@ -205,9 +215,9 @@ text{font:${FS}px ${MONO};fill:${C.fg}}
 .cur{fill:${C.fg};opacity:0;animation:blink 1s steps(1) 5.6s infinite}
 @keyframes in{to{opacity:1}}
 @keyframes type{from{transform:translateX(0)}to{transform:translateX(var(--w))}}
-@keyframes scan{0%{opacity:1;transform:translateY(0)}90%{opacity:1;transform:translateY(${f(NHp - 26)}px)}100%{opacity:0;transform:translateY(${f(NHp - 26)}px)}}
+@keyframes scan{0%{opacity:1;transform:translateY(0)}90%{opacity:1;transform:translateY(${SCAN_H - 20}px)}100%{opacity:0;transform:translateY(${SCAN_H - 20}px)}}
 @keyframes blink{0%{opacity:1}50%{opacity:0}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important}.typer{transform:translateX(var(--w))}.scan{display:none}.print{transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important}.typer{transform:translateX(var(--w))}.scan{display:none}}
 </style>
 <g clip-path="url(#r)">
 <image width="${FW}" height="${FH}" preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,${wall}"/>
