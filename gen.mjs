@@ -42,7 +42,7 @@ for (let i = 0; i < N; i++) {
   stems += `<path class="stem" pathLength="1" d="${s.d}" style="animation-delay:${dl}s"/>`;
   // decay products fan forward = umbel rays, each ends in a floret cluster = detector hits
   const k = 6 + Math.floor(rnd() * 5), spread = 1.3 + rnd() * 0.6;
-  const fc = [C.floret, C.crimson, C.primaryFix, C.primary][i % 4];
+  const fc = [C.floret, C.tertiary, C.primaryFix, C.primary][i % 4];
   for (let j = 0; j < k; j++) {
     const a = s.a + (j / (k - 1) - 0.5) * spread, len = 14 + rnd() * 22;
     const ex = s.x + Math.cos(a) * len, ey = s.y + Math.sin(a) * len;
@@ -61,7 +61,7 @@ for (const a of [-0.35, 0.5]) spirals += `<path class="mu" pathLength="1" d="${c
 let dust = "";
 for (let i = 0; i < 70; i++) {
   const x = 20 + rnd() * 640, y = 30 + rnd() * 380, dur = 9 + rnd() * 10;
-  dust += `<circle class="dust" cx="${f(x)}" cy="${f(y)}" r="${f(0.6 + rnd() * 1.4)}" fill="${[C.floret, C.crimson, C.slate, C.sage, C.floret][i % 5]}" style="--o:${(0.2 + rnd() * 0.45).toFixed(2)};--dx:${f((rnd() - 0.5) * 60)}px;--dy:${f(-60 - rnd() * 90)}px;animation-duration:${f(dur)}s;animation-delay:-${f(rnd() * dur)}s"/>`;
+  dust += `<circle class="dust" cx="${f(x)}" cy="${f(y)}" r="${f(0.6 + rnd() * 1.4)}" fill="${[C.floret, C.primary, C.slate, C.sage, C.floret][i % 5]}" style="--o:${(0.2 + rnd() * 0.45).toFixed(2)};--dx:${f((rnd() - 0.5) * 60)}px;--dy:${f(-60 - rnd() * 90)}px;animation-duration:${f(dur)}s;animation-delay:-${f(rnd() * dur)}s"/>`;
 }
 for (const [x1, y1, x2, y2, d] of [[40, 380, 300, 20, 2], [620, 400, 380, 40, 6.5], [120, 20, 520, 300, 11]])
   dust += `<line class="ray-c" pathLength="1" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="animation-delay:${d}s"/>`;
@@ -103,7 +103,7 @@ const collision = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H
 <line class="beam" pathLength="1" x1="600" y1="${CY}" x2="${CX}" y2="${CY}"/>
 <line class="beam" pathLength="1" x1="${W}" y1="${CY}" x2="${CX}" y2="${CY}"/>
 <g>${spirals}${stems}${rays}</g>
-<g filter="url(#glow)">${florets}</g>
+<g>${florets}</g>
 <circle class="flash" cx="${CX}" cy="${CY}" r="10"/></g>
 <text class="hud" x="60" y="60">run 2026 · event 0451 · √s = 13.6 tev · b = 3.8 t</text>
 <text class="name" x="60" y="200">swapnil sharma</text>
