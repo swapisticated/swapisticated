@@ -1,6 +1,6 @@
 <img src="assets/collision.svg" width="100%" alt="swapnil sharma, applied ai engineer">
 
-<img src="assets/fetch.svg" width="100%" alt="arch linux, hyprland, react native, node, currently building tokn">
+<img src="assets/fetch.svg" width="100%" alt="my desktop: hyprland, kitty running fastfetch">
 
 ### shit i built
 
@@ -19,4 +19,4 @@
 
 [linkedin](https://linkedin.com/in/swapisticated) · [mail](mailto:swapnilsharma806@gmail.com)
 
-<sub>header is a fake lhc collision: spirals are low-energy particles curling in the magnetic field, red lines are muons, yellow bars are calorimeter hits. drawn by <a href="gen.mjs">gen.mjs</a>, no images, no widgets.</sub>
+<sub>header: a collision event that grows into my wallpaper. stems are tracks, umbels are secondary vertices, florets are detector hits, the cyan lines are muons. card: my actual desktop, wallpaper + matugen colors. all drawn by <a href="gen.mjs">gen.mjs</a>, no widgets.</sub>
