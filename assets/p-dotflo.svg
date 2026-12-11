@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="600" height="300" role="img" aria-label="dotflo: linux-inspired minimal android launcher. text, not icons.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="410" height="205" role="img" aria-label="dotflo: linux-inspired minimal android launcher. text, not icons.">
 <style>
-text{font:15px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#ccc5c3}
-.n{font:600 26px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#e9e1df}.lv{font:13px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#becab8}.d{fill:#968f8e}.s{font:13px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#4a4645}
+text{font:16px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#ccc5c3}
+.n{font:600 28px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#e9e1df}.lv{font:13px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#becab8}.d{fill:#968f8e}.s{font:13px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#4a4645}
 .ol{fill:none;stroke:#4a4645;stroke-width:1.5}.sm{font:11px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#968f8e}
 .hl{animation:hl 7s steps(1) infinite}@keyframes hl{0.0%{transform:translateY(0px)}14.3%{transform:translateY(24px)}28.6%{transform:translateY(48px)}42.9%{transform:translateY(72px)}57.1%{transform:translateY(96px)}71.4%{transform:translateY(120px)}85.7%{transform:translateY(144px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -9,7 +9,7 @@ text{font:15px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Libe
 <rect width="600" height="300" rx="18" fill="#161312" stroke="#91918e" stroke-opacity=".3"/>
 <text x="32" y="58" class="n">dotflo</text>
 
-<text x="32" y="112" class="d">linux-inspired minimal</text><text x="32" y="134" class="d">android launcher. text,</text><text x="32" y="156" class="d">not icons.</text>
+<text x="32" y="112" class="d">linux-inspired minimal</text><text x="32" y="135" class="d">android launcher. text,</text><text x="32" y="158" class="d">not icons.</text>
 <text x="32" y="270" class="s">react native</text>
 <rect x="410" y="26" width="140" height="248" rx="22" fill="#1e1b1a" stroke="#4a4645" stroke-width="1.5"/>
 <text x="428" y="66" style="font:600 26px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#e9e1df">22:47</text><text x="428" y="84" class="sm">thu, 11 dec</text>

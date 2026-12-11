@@ -18,7 +18,6 @@ const f = (n) => n.toFixed(1);
 const path = (pts) => "M" + pts.map((p) => f(p[0]) + " " + f(p[1])).join("L");
 
 // ---------- collision.svg: a collision that grows into my wallpaper ----------
-const W = 1200, H = 420, CX = 860, CY = 210;
 
 // charged track in a magnetic field: constant curvature, optional energy loss
 function curve(x, y, a, len, radius, decay = 1, step = 3) {
@@ -33,6 +32,8 @@ function curve(x, y, a, len, radius, decay = 1, step = 3) {
   return { d: path(pts), x, y, a };
 }
 
+function makeCollision(file, { W, H, CX, CY, beamFrom, dustBox, crays, text }) {
+seed = 451;
 let stems = "", rays = "", florets = "", spirals = "";
 const N = 9;
 for (let i = 0; i < N; i++) {
@@ -61,10 +62,10 @@ for (const a of [-0.35, 0.5]) spirals += `<path class="mu" pathLength="1" d="${c
 // left side: drifting pollen + rare cosmic-ray streaks, behind the text
 let dust = "";
 for (let i = 0; i < 70; i++) {
-  const x = 20 + rnd() * 640, y = 30 + rnd() * 380, dur = 9 + rnd() * 10;
+  const x = dustBox[0] + rnd() * dustBox[2], y = dustBox[1] + rnd() * dustBox[3], dur = 9 + rnd() * 10;
   dust += `<circle class="dust" cx="${f(x)}" cy="${f(y)}" r="${f(0.6 + rnd() * 1.4)}" fill="${[C.floret, C.primary, C.slate, C.sage, C.floret][i % 5]}" style="--o:${(0.2 + rnd() * 0.45).toFixed(2)};--dx:${f((rnd() - 0.5) * 60)}px;--dy:${f(-60 - rnd() * 90)}px;animation-duration:${f(dur)}s;animation-delay:-${f(rnd() * dur)}s"/>`;
 }
-for (const [x1, y1, x2, y2, d] of [[40, 380, 300, 20, 2], [620, 400, 380, 40, 6.5], [120, 20, 520, 300, 11]])
+for (const [x1, y1, x2, y2, d] of crays)
   dust += `<line class="ray-c" pathLength="1" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="animation-delay:${d}s"/>`;
 
 const rings = [40, 90, 150, 185].map((r) => `<circle cx="${CX}" cy="${CY}" r="${r}"/>`).join("");
@@ -101,22 +102,36 @@ const collision = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H
 <g clip-path="url(#c)"><rect width="${W}" height="${H}" fill="${C.bg}"/>
 <g>${dust}</g>
 <g class="det">${rings}</g>
-<line class="beam" pathLength="1" x1="600" y1="${CY}" x2="${CX}" y2="${CY}"/>
+<line class="beam" pathLength="1" x1="${beamFrom}" y1="${CY}" x2="${CX}" y2="${CY}"/>
 <line class="beam" pathLength="1" x1="${W}" y1="${CY}" x2="${CX}" y2="${CY}"/>
 <g>${spirals}${stems}${rays}</g>
 <g>${florets}</g>
 <circle class="flash" cx="${CX}" cy="${CY}" r="10"/></g>
-<text class="hud" x="60" y="60">run 2026 · event 0451 · √s = 13.6 tev · b = 3.8 t</text>
-<text class="name" x="60" y="200">swapnil sharma</text>
-<rect class="cur" x="530" y="160" width="26" height="48"/>
-<text class="sub acc" x="60" y="248">applied ai engineer · mobile + backend</text>
-<text class="sub" x="60" y="278">agents · rag · voice ai · on-device llms</text>
-<text class="sub" x="60" y="308">react native · node · typescript</text>
-<text class="sub" x="60" y="338">currently: running an llm on a phone, offline</text>
-<text class="hud" x="60" y="388">bangalore, in</text>
-<text class="hud" x="${W - 40}" y="60" text-anchor="end">secondary vertices: ${N}</text>
+${text}
 </svg>`;
-writeFileSync("assets/collision.svg", collision);
+writeFileSync(`assets/${file}.svg`, collision);
+
+}
+
+const SUBS = ["applied ai engineer · mobile + backend", "agents · rag · voice ai · on-device llms", "react native · node · typescript", "currently: running an llm on a phone, offline"];
+makeCollision("collision", {
+  W: 1200, H: 420, CX: 860, CY: 210, beamFrom: 600, dustBox: [20, 30, 640, 380],
+  crays: [[40, 380, 300, 20, 2], [620, 400, 380, 40, 6.5], [120, 20, 520, 300, 11]],
+  text: `<text class="hud" x="60" y="60">run 2026 · event 0451 · √s = 13.6 tev · b = 3.8 t</text>
+<text class="name" x="60" y="200">swapnil sharma</text><rect class="cur" x="530" y="160" width="26" height="48"/>
+${SUBS.map((t, i) => `<text class="sub${i ? "" : " acc"}" x="60" y="${248 + i * 30}">${t}</text>`).join("")}
+<text class="hud" x="60" y="388">bangalore, in</text>
+<text class="hud" x="1160" y="60" text-anchor="end">secondary vertices: 9</text>`,
+});
+// phone: event on top, text stacked under it, everything bigger
+makeCollision("collision-m", {
+  W: 600, H: 760, CX: 300, CY: 250, beamFrom: 0, dustBox: [10, 20, 580, 720],
+  crays: [[20, 740, 260, 460, 2], [580, 720, 380, 480, 7]],
+  text: `<text class="hud" x="30" y="40" style="font-size:14px">run 2026 · event 0451 · √s = 13.6 tev</text>
+<text class="name" x="30" y="530" style="font-size:46px">swapnil sharma</text><rect class="cur" x="${30 + 14 * 27.6 + 8}" y="496" width="22" height="42"/>
+${SUBS.map((t, i) => `<text class="sub${i ? "" : " acc"}" x="30" y="${580 + i * 32}" style="font-size:${i === 3 ? 19 : 21}px">${t}</text>`).join("")}
+<text class="hud" x="30" y="730" style="font-size:15px">bangalore, in</text>`,
+});
 
 // ---------- fetch.svg: my actual desktop. wallpaper, ii bar, kitty + fastfetch ----------
 // fastfetch logo = a studio-lit retro pc on a crimson pedestal, screen glowing SWAP in pixel type
@@ -213,10 +228,25 @@ const INFO = [
   ["location", "bangalore"],
 ];
 
-const FW = 1200, FH = 600, WX = 24, WY = 60, WW = 1152, WH = 520, BODY = WY + 30;
-const FS = 17, CW = FS * 0.6; // terminal font size, approx mono char width
+const INFO_M = [
+  ["", "swap@arch"],
+  ["", "---------"],
+  ["os", "arch linux (btw)"],
+  ["wm", "hyprland"],
+  ["role", "applied ai engineer"],
+  ["also", "mobile + backend"],
+  ["day job", "ai + mobile @ omelo"],
+  ["stack", "react native · node"],
+  ["ai", "agents · rag · voice ai"],
+  ["now", "tokn: llm on a phone"],
+  ["location", "bangalore"],
+];
+function makeFetch(file, L) {
+let clipId = 0, clips = "";
+const { FW, FH, WX, WY, FS, PAD, ROW, artX, artY, artS, infoX, infoY, petalN, full } = L;
+const WW = FW - 2 * WX, WH = FH - WY - 16, BODY = WY + 30, CW = FS * 0.6;
 // wallpaper as colored ascii: each char takes its pixel's color, brighter = denser char
-const BC = 167, BR = 46, BCW = FW / BC, BLH = FH / BR;
+const BC = Math.round(FW / 7.2), BR = Math.round(FH / 13), BLH = FH / BR;
 const bpx = execFileSync("magick", ["assets/wall.jpg", "-resize", `${BC}x${BR}!`, "-modulate", "150,135", "-gamma", "1.3", "-depth", "8", "rgb:-"]);
 const BRAMP = " .,:;+*%#@";
 const q = (v) => Math.min(255, Math.round(v / 24) * 24).toString(16).padStart(2, "0"); // coarse colors -> long runs
@@ -234,29 +264,28 @@ for (let y = 0; y < BR; y++) {
 // a few petals drifting down
 seed = 5;
 let petals = "";
-for (let i = 0; i < 26; i++) {
-  const dur = 7 + rnd() * 7;
+for (let i = 0; i < petalN; i++) {
+  const dur = 6 + rnd() * 6;
   petals += `<text x="${f(rnd() * FW)}" y="${f(-20 - rnd() * 40)}" class="petal" style="--dx:${f(-80 + rnd() * 60)}px;--dy:${f(FH + 60)}px;animation-duration:${f(dur)}s;animation-delay:-${f(rnd() * dur)}s;fill:${[C.primaryFix, C.primary, C.tertiary, "#f3c6dc"][i % 4]}">${["*", "+", "·", "*"][i % 4]}</text>`;
 }
-const AX = WX + 40, AY = BODY + 60, IX = AX + ART_W + 50;
+const IX = infoX;
 
 // typing: text clipped by a rect that steps open one char at a time
-let clipId = 0, clips = "";
 function typed(x, y, str, delay, cls = "") {
   const id = "t" + clipId++, w = Math.ceil(str.length * CW) + 4;
   clips += `<clipPath id="${id}"><rect x="${x - w}" y="${y - FS}" width="${w}" height="${FS + 6}" class="typer" style="--w:${w}px;animation-timing-function:steps(${str.length});animation-duration:${(str.length * 0.07).toFixed(2)}s;animation-delay:${delay}s"/></clipPath>`;
   return `<text x="${x}" y="${y}" clip-path="url(#${id})" class="${cls}" xml:space="preserve">${str}</text>`;
 }
 
-const ascii = `<g transform="translate(${AX} ${AY})" class="ln" style="animation-delay:.9s">${retroPc()}</g>`;
-const info = INFO.map(([k, v], i) => {
-  const y = BODY + 72 + i * 26, d = (1.9 + i * 0.12).toFixed(2);
+const ascii = `<g transform="translate(${artX} ${artY}) scale(${artS})"><g class="ln" style="animation-delay:.9s">${retroPc()}</g></g>`;
+const info = L.info.map(([k, v], i) => {
+  const y = infoY + i * ROW, d = (1.9 + i * 0.12).toFixed(2);
   if (!k) return `<text x="${IX}" y="${y}" class="ln ${i ? "dim" : "hi"}" style="animation-delay:${d}s">${v}</text>`;
-  return `<text x="${IX}" y="${y}" class="ln" style="animation-delay:${d}s" xml:space="preserve"><tspan class="k">${k.padEnd(10)}</tspan><tspan>${v}</tspan></text>`;
+  return `<text x="${IX}" y="${y}" class="ln" style="animation-delay:${d}s" xml:space="preserve"><tspan class="k">${k.padEnd(PAD)}</tspan><tspan>${v}</tspan></text>`;
 }).join("");
 const PAL = [C.bg, "#58413c", C.primary, C.primaryFix, C.tertiary, C.sage, C.cyan, C.fg];
-const by = BODY + 72 + INFO.length * 26 - 8;
-const blocks = PAL.map((c, i) => `<rect x="${IX + i * 32}" y="${by}" width="32" height="18" fill="${c}" class="ln" style="animation-delay:${(1.9 + INFO.length * 0.12).toFixed(2)}s"/>`).join("");
+const by = infoY + L.info.length * ROW - ROW + 12;
+const blocks = PAL.map((c, i) => `<rect x="${IX + i * 32}" y="${by}" width="32" height="18" fill="${c}" class="ln" style="animation-delay:${(1.9 + L.info.length * 0.12).toFixed(2)}s"/>`).join("");
 
 // ii-style pill bar
 const pill = (x, w) => `<rect x="${x}" y="8" width="${w}" height="40" rx="20" fill="${C.bg}" fill-opacity=".9"/>`;
@@ -288,7 +317,7 @@ text{font:${FS}px ${MONO};fill:${C.fg}}
 .ws{font:15px ${SANS};fill:${C.outline}}.on{fill:${C.onPrimary};font-weight:700}
 .title{font:500 14px ${SANS};fill:#e4e2df}
 .bga{font:bold ${f(BLH * 0.95)}px ${MONO}}
-.petal{font:bold 13px ${MONO};animation:fall linear infinite}
+.petal{font:bold 16px ${MONO};animation:fall linear infinite}
 @keyframes fall{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--dx),var(--dy)) rotate(200deg)}}
 .scrtxt{font:bold 14px ${MONO};fill:#fddbd4}
 @media (prefers-reduced-motion:reduce){.scrtxt{display:none}}
@@ -311,28 +340,34 @@ text{font:${FS}px ${MONO};fill:${C.fg}}
 </style>
 <g clip-path="url(#r)">
 <rect width="${FW}" height="${FH}" fill="#0e0b0b"/>
-<g>${bg}</g><g>${petals}</g>
+<g>${bg}</g>
 ${pill(12, 40)}<circle cx="32" cy="28" r="12" fill="${C.primary}"/>
-${pill(60, 150)}<text x="80" y="24" class="bar2">kitty</text><text x="80" y="40" class="bar">~/code</text>
-${pill(218, 210)}<text x="238" y="33" class="bar" xml:space="preserve">cpu 14%   ram 61%   50°</text>
+${full ? `${pill(60, 150)}<text x="80" y="24" class="bar2">kitty</text><text x="80" y="40" class="bar">~/code</text>
+${pill(218, 210)}<text x="238" y="33" class="bar" xml:space="preserve">cpu 14%   ram 61%   50°</text>` : ""}
 ${pill(wsX, 200)}${ws}
 ${pill(FW - 172, 160)}<text x="${FW - 92}" y="33" class="bar" text-anchor="middle">thu 11 · 22:47</text>
 <rect x="${WX}" y="${WY}" width="${WW}" height="${WH}" rx="18" fill="${C.bg}" fill-opacity=".74" stroke="#91918e" stroke-opacity=".47"/>
 <text x="${WX + WW / 2}" y="${WY + 20}" class="title" text-anchor="middle">kitty</text>
 ${[0, 1, 2].map((i) => `<circle cx="${WX + WW - 20 - i * 22}" cy="${WY + 15}" r="5.5" fill="#e4e2df" fill-opacity="${i ? 0.5 : 0.9}"/>`).join("")}
+<g opacity=".9">${petals}</g>
 ${body}
 </g>
 </svg>`.replace("CLIPS", clips);
-writeFileSync("assets/fetch.svg", fetchSvg);
+writeFileSync(`assets/${file}.svg`, fetchSvg);
+}
+
+makeFetch("fetch", { FW: 1200, FH: 600, WX: 24, WY: 60, FS: 17, PAD: 10, ROW: 26, artX: 64, artY: 150, artS: 1, infoX: 454, infoY: 162, petalN: 60, full: true, info: INFO });
+makeFetch("fetch-m", { FW: 600, FH: 1080, WX: 16, WY: 60, FS: 20, PAD: 9, ROW: 31, artX: 62, artY: 160, artS: 1.4, infoX: 52, infoY: 670, petalN: 50, full: false, info: INFO_M });
+
 
 // ---------- project cards: one svg each, linked from the readme ----------
 const CW2 = 600, CH2 = 300;
 function card(file, { name, live, desc, stack, css = "", art }) {
-  const lines = desc.map((l, i) => `<text x="32" y="${112 + i * 22}" class="d">${l}</text>`).join("");
-  writeFileSync(`assets/${file}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${CW2} ${CH2}" width="${CW2}" height="${CH2}" role="img" aria-label="${name}: ${desc.join(" ")}">
+  const lines = desc.map((l, i) => `<text x="32" y="${112 + i * 23}" class="d">${l}</text>`).join("");
+  writeFileSync(`assets/${file}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${CW2} ${CH2}" width="410" height="205" role="img" aria-label="${name}: ${desc.join(" ")}">
 <style>
-text{font:15px ${MONO};fill:${C.fgv}}
-.n{font:600 26px ${MONO};fill:${C.fg}}.lv{font:13px ${MONO};fill:${C.sage}}.d{fill:${C.outline}}.s{font:13px ${MONO};fill:${C.dim}}
+text{font:16px ${MONO};fill:${C.fgv}}
+.n{font:600 28px ${MONO};fill:${C.fg}}.lv{font:13px ${MONO};fill:${C.sage}}.d{fill:${C.outline}}.s{font:13px ${MONO};fill:${C.dim}}
 .ol{fill:none;stroke:${C.dim};stroke-width:1.5}.sm{font:11px ${MONO};fill:${C.outline}}
 ${css}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}

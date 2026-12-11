@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="600" height="300" role="img" aria-label="x-growth-engine: telegram bot that posts to x for me, because i never did. /post, send, done.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="410" height="205" role="img" aria-label="x-growth-engine: telegram bot that posts to x for me, because i never did. /post, send, done.">
 <style>
-text{font:15px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#ccc5c3}
-.n{font:600 26px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#e9e1df}.lv{font:13px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#becab8}.d{fill:#968f8e}.s{font:13px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#4a4645}
+text{font:16px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#ccc5c3}
+.n{font:600 28px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#e9e1df}.lv{font:13px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#becab8}.d{fill:#968f8e}.s{font:13px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#4a4645}
 .ol{fill:none;stroke:#4a4645;stroke-width:1.5}.sm{font:11px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#968f8e}
 .a1{opacity:0;animation:a1 6s infinite}@keyframes a1{0%,5%{opacity:0;transform:translateY(8px)}12%,85%{opacity:1;transform:none}95%,100%{opacity:0}}
 .a2{opacity:0;animation:a2 6s infinite}@keyframes a2{0%,35%{opacity:0;transform:translateX(-20px)}45%,85%{opacity:1;transform:none}95%,100%{opacity:0}}
@@ -11,7 +11,7 @@ text{font:15px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Libe
 <rect width="600" height="300" rx="18" fill="#161312" stroke="#91918e" stroke-opacity=".3"/>
 <text x="32" y="58" class="n">x-growth-engine</text>
 
-<text x="32" y="112" class="d">telegram bot that posts to x</text><text x="32" y="134" class="d">for me, because i never did.</text><text x="32" y="156" class="d">/post, send, done.</text>
+<text x="32" y="112" class="d">telegram bot that posts to x</text><text x="32" y="135" class="d">for me, because i never did.</text><text x="32" y="158" class="d">/post, send, done.</text>
 <text x="32" y="270" class="s">typescript · telegram · x api</text>
 <g class="a1"><rect x="330" y="60" width="140" height="44" rx="14" fill="#2d2928"/><text x="344" y="87" style="fill:#e9e1df">/post</text><text x="398" y="87" class="sm">shipped</text></g>
 <path d="M400 112 C400 160 440 170 470 170" pathLength="1" fill="none" stroke="#e0bfb9" stroke-width="1.5" class="ar"/>

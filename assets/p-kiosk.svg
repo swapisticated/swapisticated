@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="600" height="300" role="img" aria-label="kiosk: multi-tenant rag chatbot you plug into any site. domain- locked keys, isolated data.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="410" height="205" role="img" aria-label="kiosk: multi-tenant rag chatbot you plug into any site. domain- locked keys, isolated data.">
 <style>
-text{font:15px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#ccc5c3}
-.n{font:600 26px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#e9e1df}.lv{font:13px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#becab8}.d{fill:#968f8e}.s{font:13px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#4a4645}
+text{font:16px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#ccc5c3}
+.n{font:600 28px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#e9e1df}.lv{font:13px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#becab8}.d{fill:#968f8e}.s{font:13px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#4a4645}
 .ol{fill:none;stroke:#4a4645;stroke-width:1.5}.sm{font:11px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#968f8e}
 .pop{transform-origin:540px 230px;animation:pop 7s infinite}@keyframes pop{0%,15%{transform:scale(0)}22%,85%{transform:scale(1)}92%,100%{transform:scale(0)}}
 .m{opacity:0;animation:m 7s infinite}@keyframes m{0%,25%{opacity:0}30%,85%{opacity:1}92%,100%{opacity:0}}
@@ -11,7 +11,7 @@ text{font:15px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Libe
 <rect width="600" height="300" rx="18" fill="#161312" stroke="#91918e" stroke-opacity=".3"/>
 <text x="32" y="58" class="n">kiosk</text>
 <text x="32" y="80" class="lv">● live: kiosk-nine-puce.vercel.app</text>
-<text x="32" y="112" class="d">multi-tenant rag chatbot you</text><text x="32" y="134" class="d">plug into any site. domain-</text><text x="32" y="156" class="d">locked keys, isolated data.</text>
+<text x="32" y="112" class="d">multi-tenant rag chatbot you</text><text x="32" y="135" class="d">plug into any site. domain-</text><text x="32" y="158" class="d">locked keys, isolated data.</text>
 <text x="32" y="270" class="s">bun · hono · turso · drizzle · pinecone</text>
 <rect x="330" y="30" width="240" height="240" rx="12" fill="#1e1b1a" stroke="#4a4645"/>
 <circle cx="346" cy="46" r="4" fill="#4a4645"/><circle cx="360" cy="46" r="4" fill="#4a4645"/><circle cx="374" cy="46" r="4" fill="#4a4645"/>
