@@ -155,7 +155,7 @@ function retroPc() {
   let keys = "";
   for (let r = 0; r < 3; r++) for (let c = 0; c < 15; c++) keys += `<rect x="${22 + c * 11.5 + r * 2}" y="${268 + r * 5}" width="9" height="3.6" rx="1"/>`;
   // screen sequence, one shared 16s loop
-  const LOOP = 19, LINES = [["wake up, neo..."], ["the matrix", "has you..."], ["follow the", "white rabbit."], ["knock, knock,", "neo."]];
+  const LOOP = 19, LINES = [["wake up, swap..."], ["the matrix", "has you..."], ["follow the", "white rabbit."], ["knock, knock,", "swap."]];
   const pct = (t) => f((t / LOOP) * 100), CHW = 8.4; // 14px mono
   let t0 = 3, css = "", text = "", clips = "", n = 0;
   LINES.forEach((rows, i) => {
