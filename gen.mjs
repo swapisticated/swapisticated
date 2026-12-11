@@ -37,19 +37,19 @@ const N = 9;
 for (let i = 0; i < N; i++) {
   // primary track = stem. it ends at a secondary vertex (a decay) = the umbel node
   const a0 = (i / N) * Math.PI * 2 + rnd() * 0.5;
-  const s = curve(CX, CY, a0, 70 + rnd() * 60, 160 + rnd() * 500);
+  const s = curve(CX, CY, a0, 85 + rnd() * 55, 160 + rnd() * 500);
   const dl = (rnd() * 0.5).toFixed(2);
   stems += `<path class="stem" pathLength="1" d="${s.d}" style="animation-delay:${dl}s"/>`;
   // decay products fan forward = umbel rays, each ends in a floret cluster = detector hits
-  const k = 6 + Math.floor(rnd() * 5), spread = 1.3 + rnd() * 0.6;
+  const k = 7 + Math.floor(rnd() * 5), spread = 1.5 + rnd() * 0.6;
   const fc = [C.floret, C.tertiary, C.primaryFix, C.primary][i % 4];
   for (let j = 0; j < k; j++) {
-    const a = s.a + (j / (k - 1) - 0.5) * spread, len = 14 + rnd() * 22;
+    const a = s.a + (j / (k - 1) - 0.5) * spread, len = 20 + rnd() * 28;
     const ex = s.x + Math.cos(a) * len, ey = s.y + Math.sin(a) * len;
     rays += `<path class="ray" pathLength="1" d="${path([[s.x, s.y], [ex, ey]])}" style="animation-delay:${dl}s"/>`;
-    for (let m = 0, n = 3 + Math.floor(rnd() * 4); m < n; m++) {
+    for (let m = 0, n = 5 + Math.floor(rnd() * 4); m < n; m++) {
       const fd = (+dl + rnd() * 0.3).toFixed(2);
-      florets += `<circle class="flo" cx="${f(ex + (rnd() - 0.5) * 8)}" cy="${f(ey + (rnd() - 0.5) * 8)}" r="${f(0.9 + rnd() * 1.5)}" fill="${fc}" style="animation-delay:${fd}s"/>`;
+      florets += `<circle class="flo" cx="${f(ex + (rnd() - 0.5) * 12)}" cy="${f(ey + (rnd() - 0.5) * 12)}" r="${f(1.4 + rnd() * 2)}" fill="${fc}" style="animation-delay:${fd}s"/>`;
     }
   }
 }
