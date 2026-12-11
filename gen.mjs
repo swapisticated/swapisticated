@@ -138,6 +138,20 @@ function retroPc() {
   for (let i = 0; i < 22; i++) term += `<rect x="${86 + (rnd() < .3 ? 14 : 0)}" y="${58 + i * 6}" width="${f(20 + rnd() * 110)}" height="2" rx="1"/>`;
   let keys = "";
   for (let r = 0; r < 3; r++) for (let c = 0; c < 15; c++) keys += `<rect x="${22 + c * 11.5 + r * 2}" y="${268 + r * 5}" width="9" height="3.6" rx="1"/>`;
+  // screen sequence, one shared 16s loop
+  const LOOP = 19, LINES = ["wake up, neo...", "the matrix has you...", "follow the white rabbit.", "knock, knock, neo."];
+  const pct = (t) => f((t / LOOP) * 100);
+  let t0 = 3, css = "", text = "", clips = "";
+  LINES.forEach((l, i) => {
+    const w = Math.ceil(l.length * 6) + 4, type = l.length * 0.08, hold = i === 3 ? 2.2 : 1.4;
+    const a = pct(t0), b = pct(t0 + type), c = pct(t0 + type + hold);
+    css += `@keyframes ln${i}{0%,${a}%{transform:translateX(0);animation-timing-function:steps(${l.length})}${b}%,${c}%{transform:translateX(${w}px)}${f(+c + 0.1)}%,100%{transform:translateX(0)}}`;
+    clips += `<clipPath id="sl${i}"><rect x="${86 - w}" y="96" width="${w}" height="20" style="animation:ln${i} ${LOOP}s infinite"/></clipPath>`;
+    text += `<text x="86" y="110" class="scrtxt" xml:space="preserve" clip-path="url(#sl${i})" filter="url(#bloom)">${l}</text>`;
+    t0 += type + hold + 0.3;
+  });
+  css += `.swap{animation:swap ${LOOP}s steps(1) infinite}@keyframes swap{0%{opacity:1}${pct(2.8)}%{opacity:0}${pct(t0)}%,100%{opacity:1}}`;
+  const seq = { text: `<style>${css}</style>` + text, clips };
   let vent = "";
   for (let i = 0; i < 9; i++) vent += `<rect x="${58 + i * 6}" y="222" width="2.5" height="40" rx="1"/>`;
   let grill = "";
@@ -163,12 +177,12 @@ function retroPc() {
 <rect x="80" y="54" width="160" height="108" rx="14" fill="url(#scr)"/>
 <g clip-path="url(#scrclip)">
 <g fill="#5c3a3a" fill-opacity=".45" class="term">${term}${term.replace(/y="(\d+)"/g, (m, y) => `y="${+y + 132}"`)}</g>
-<g fill="#ff3b5c" filter="url(#bloom)" class="glyph">${pix}<rect x="${sx + tw + 8}" y="${sy + 5}" width="${px * 2}" height="${px * 6}" class="blk"/></g>
-<text x="92" y="146" class="scrtxt" xml:space="preserve" clip-path="url(#wk)">wake up, neo...</text>
+<g class="swap"><g fill="#ff3b5c" filter="url(#bloom)" class="glyph">${pix}<rect x="${sx + tw + 8}" y="${sy + 5}" width="${px * 2}" height="${px * 6}" class="blk"/></g></g>
+${seq.text}
 <rect x="80" y="54" width="160" height="108" fill="url(#lines)"/>
 <rect x="80" y="54" width="160" height="24" fill="#ff3b5c" fill-opacity=".05" class="roll"/>
 </g>
-<clipPath id="wk"><rect x="${92 - 110}" y="136" width="110" height="14" class="typer" style="--w:110px;animation-timing-function:steps(15);animation-duration:1.1s;animation-delay:2.4s"/></clipPath>
+${seq.clips}
 <path d="M84 60 Q120 54 160 56" stroke="#fff" stroke-opacity=".12" stroke-width="3" fill="none" stroke-linecap="round"/>
 <g fill="#8a7f70">${grill}</g>
 <rect x="150" y="183" width="22" height="6" rx="2" fill="#bfb3a2"/><circle cx="190" cy="186" r="3" fill="#bfb3a2"/><circle cx="202" cy="186" r="3" fill="#bfb3a2"/>
@@ -244,7 +258,8 @@ text{font:${FS}px ${MONO};fill:${C.fg}}
 .bar{font:14px ${SANS};fill:${C.fg}}.bar2{font:11px ${SANS};fill:${C.outline}}
 .ws{font:15px ${SANS};fill:${C.outline}}.on{fill:${C.onPrimary};font-weight:700}
 .title{font:500 14px ${SANS};fill:#e4e2df}
-.scrtxt{font:bold 11px ${MONO};fill:#ff3b5c}
+.scrtxt{font:bold 10px ${MONO};fill:#ff3b5c}
+@media (prefers-reduced-motion:reduce){.scrtxt{display:none}}
 .blk{animation:blink 1s steps(1) infinite}
 .led{animation:led 2.4s ease-in-out infinite}.led2{animation:led 1.3s steps(1) infinite}
 @keyframes led{50%{opacity:.25}}
