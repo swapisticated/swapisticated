@@ -18,5 +18,3 @@
 ### reach me
 
 <a href="https://linkedin.com/in/swapisticated"><img src="https://raw.githubusercontent.com/swapisticated/swapisticated/main/assets/btn-linkedin.svg?v=12" height="40" alt="linkedin"></a> <a href="mailto:swapnilsharma806@gmail.com"><img src="https://raw.githubusercontent.com/swapisticated/swapisticated/main/assets/btn-mail.svg?v=12" height="40" alt="mail"></a>
-
-<sub>header: a collision event that grows into flowers. stems are tracks, umbels are secondary vertices, florets are detector hits, cyan lines are muons. card: my desktop, matugen colors, wallpaper from wallhaven. all drawn by <a href="gen.mjs">gen.mjs</a>, no widgets.</sub>
