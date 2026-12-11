@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="600" height="300" role="img" aria-label="tokn: ai chat that runs on your phone. fully offline. no server, no api key. wip">
+<style>
+text{font:15px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#ccc5c3}
+.n{font:600 26px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#e9e1df}.lv{font:13px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#becab8}.d{fill:#968f8e}.s{font:13px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#4a4645}
+.ol{fill:none;stroke:#4a4645;stroke-width:1.5}.sm{font:11px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#968f8e}
+.tk{opacity:0;animation:tk 7s infinite}@keyframes tk{0%{opacity:0}4%,85%{opacity:1}95%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="600" height="300" rx="18" fill="#161312" stroke="#91918e" stroke-opacity=".3"/>
+<text x="32" y="58" class="n">tokn</text>
+
+<text x="32" y="112" class="d">ai chat that runs on your</text><text x="32" y="134" class="d">phone. fully offline.</text><text x="32" y="156" class="d">no server, no api key. wip</text>
+<text x="32" y="270" class="s">react native · llama.rn · qwen3 0.6b</text>
+<rect x="410" y="26" width="140" height="248" rx="22" fill="#1e1b1a" stroke="#4a4645" stroke-width="1.5"/>
+<rect x="458" y="34" width="44" height="6" rx="3" fill="#4a4645"/>
+<rect x="470" y="58" width="68" height="24" rx="10" fill="#e0bfb9"/><text x="480" y="75" class="sm" style="fill:#402b27">why purr?</text>
+<rect x="420" y="94" width="112" height="78" rx="10" fill="#2d2928"/>
+<text x="428" y="114" class="sm tk" style="fill:#e9e1df;animation-delay:0.40s">cats</text><text x="478" y="114" class="sm tk" style="fill:#e9e1df;animation-delay:0.75s">purr</text><text x="428" y="130" class="sm tk" style="fill:#e9e1df;animation-delay:1.10s">when</text><text x="478" y="130" class="sm tk" style="fill:#e9e1df;animation-delay:1.45s">they</text><text x="428" y="146" class="sm tk" style="fill:#e9e1df;animation-delay:1.80s">feel</text><text x="478" y="146" class="sm tk" style="fill:#e9e1df;animation-delay:2.15s">safe</text><text x="428" y="162" class="sm tk" style="fill:#e9e1df;animation-delay:2.50s">and</text><text x="478" y="162" class="sm tk" style="fill:#e9e1df;animation-delay:2.85s">calm.</text>
+<text x="480" y="250" class="sm" text-anchor="middle" style="fill:#d1314f">✕ no network</text>
+</svg>
