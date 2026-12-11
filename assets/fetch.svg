@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-label="my desktop: hyprland, kitty running fastfetch, wake up neo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-label="my desktop: hyprland, kitty running fastfetch, wake up swap">
 <defs><clipPath id="r"><rect width="1200" height="600" rx="18"/></clipPath>
 <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#becab8" stop-opacity="0"/><stop offset=".5" stop-color="#becab8" stop-opacity=".18"/><stop offset="1" stop-color="#becab8" stop-opacity="0"/></linearGradient>
 <clipPath id="t0"><rect x="-21.599999999999994" y="123" width="96" height="23" class="typer" style="--w:96px;animation-timing-function:steps(9);animation-duration:0.63s;animation-delay:0.3s"/></clipPath></defs>
@@ -20,7 +20,7 @@ text{font:17px ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,'Libe
 .glyph{animation:flick 6s steps(1) infinite}@keyframes flick{0%,100%{opacity:1}31%{opacity:.75}32%{opacity:1}67%{opacity:.85}68%{opacity:1}}
 .ln{opacity:0;animation:in .3s ease-out forwards}
 .k{fill:#e7bdb4;font-weight:700}.hi{fill:#fddbd4;font-weight:700}.dim{fill:#4a4645}
-.p{fill:#e0bfb9}.g{fill:#becab8}.neo{fill:#c98b8f}
+.p{fill:#e0bfb9}.g{fill:#becab8}
 .typer{animation-name:type;animation-fill-mode:both}
 
 .cur{fill:#e9e1df;opacity:0;animation:blink 1s steps(1) 5.6s infinite}

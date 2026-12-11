@@ -307,7 +307,7 @@ ${info}${blocks}
 <text x="${P}" y="${LASTY}" class="p ln" style="animation-delay:3.6s">❯</text>
 <rect class="cur" x="${P + 2 * CW}" y="${LASTY - 15}" width="${CW - 1}" height="19"/>`;
 
-const fetchSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${FW} ${FH}" width="${FW}" height="${FH}" role="img" aria-label="my desktop: hyprland, kitty running fastfetch, wake up neo">
+const fetchSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${FW} ${FH}" width="${FW}" height="${FH}" role="img" aria-label="my desktop: hyprland, kitty running fastfetch, wake up swap">
 <defs><clipPath id="r"><rect width="${FW}" height="${FH}" rx="18"/></clipPath>
 <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.sage}" stop-opacity="0"/><stop offset=".5" stop-color="${C.sage}" stop-opacity=".18"/><stop offset="1" stop-color="${C.sage}" stop-opacity="0"/></linearGradient>
 CLIPS</defs>
@@ -329,7 +329,7 @@ text{font:${FS}px ${MONO};fill:${C.fg}}
 .glyph{animation:flick 6s steps(1) infinite}@keyframes flick{0%,100%{opacity:1}31%{opacity:.75}32%{opacity:1}67%{opacity:.85}68%{opacity:1}}
 .ln{opacity:0;animation:in .3s ease-out forwards}
 .k{fill:${C.tertiary};font-weight:700}.hi{fill:${C.primaryFix};font-weight:700}.dim{fill:${C.dim}}
-.p{fill:${C.primary}}.g{fill:${C.sage}}.neo{fill:${C.crimson}}
+.p{fill:${C.primary}}.g{fill:${C.sage}}
 .typer{animation-name:type;animation-fill-mode:both}
 
 .cur{fill:${C.fg};opacity:0;animation:blink 1s steps(1) 5.6s infinite}
